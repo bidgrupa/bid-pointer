@@ -4,6 +4,7 @@ import { DockDrag } from './dockdrag';
 import { Confetti } from './confetti';
 import { autoGrow, fitSelect, shake, wireReview } from './fields';
 import { fixedSize, type FixedSize } from './fixedsize';
+import { frameForCapture } from './framing';
 import { adoptStyles, installFonts } from './shadow';
 import { SeoPanel, type SeoHost } from './seo/panel';
 import {
@@ -1762,17 +1763,8 @@ class Pointer {
         return await send<CaptureResponse>({ type: 'pointer:capture', capture });
       }
       const blockEl = c.blockEl?.isConnected ? c.blockEl : target;
-      blockEl.scrollIntoView({ block: 'start', behavior: 'instant' });
-      window.scrollBy(0, -16);
-      await nextFrame();
-      await nextFrame();
-      let er = target.getBoundingClientRect();
-      if (er.top < 0 || er.bottom > window.innerHeight) {
-        target.scrollIntoView({ block: 'center', behavior: 'instant' });
-        await nextFrame();
-        await nextFrame();
-        er = target.getBoundingClientRect();
-      }
+      await frameForCapture(target, blockEl);
+      const er = target.getBoundingClientRect();
       const br = blockEl.getBoundingClientRect();
       const block: Rect = c.blockEl?.isConnected ? toRect(br) : { x: er.left - 40, y: er.top - 40, w: er.width + 80, h: er.height + 80 };
       const click =
@@ -1782,7 +1774,7 @@ class Pointer {
     } catch (e) {
       return { dataUrl: null, error: errMsg(e) };
     } finally {
-      window.scrollTo(scrollX, scrollY);
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
       this.host.style.visibility = '';
       this.reposition();
     }

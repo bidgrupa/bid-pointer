@@ -5,7 +5,7 @@
  * list of tasks either: notes don't go on an SEO task.
  */
 import { createTask, deleteTask } from '../clickup';
-import { getSettings, missingKeys, patchSettings } from '../settings';
+import { getSettings, missingKeys, patchSettings, reporterOf } from '../settings';
 import { forgetSent, rememberSent } from './site';
 import { buildSeoDescription, seoTaskTitle, sentKey, type SeoPrepareResponse, type SeoPublishResult, type SeoRequest } from '../../shared/seo';
 import type { RecentTask, Settings, TaskDraft } from '../../shared/types';
@@ -13,7 +13,7 @@ import type { RecentTask, Settings, TaskDraft } from '../../shared/types';
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
 function compose(req: SeoRequest, s: Settings, omitTechnical: boolean): TaskDraft {
-  const reporter = s.clickupUser?.username || s.clickupUser?.email || undefined;
+  const reporter = reporterOf(s);
   return {
     name: seoTaskTitle(req.page),
     description: buildSeoDescription({ page: req.page, findings: req.findings, viewport: req.viewport, browser: req.browser, omitTechnical, ...(reporter ? { reporter } : {}) }),

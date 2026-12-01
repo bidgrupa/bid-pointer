@@ -25,6 +25,7 @@ Releases follow webpify's setup (`github.com/bidgrupa/webpify`):
 | [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md), [FIREFOXADDONS.md](FIREFOXADDONS.md) | Every store field, ready to paste, with the version history and review notes. |
 | [PRIVACY.md](PRIVACY.md) | The privacy policy; its GitHub link is the one the stores give. Every build also renders it into `privacy.html`, which Pointer links from its settings. |
 | [store/firefox/approval-notes.txt](store/firefox/approval-notes.txt) | What Mozilla's reviewers get with every version. |
+| [docs/client-review.md](docs/client-review.md) | bid Pointer Review, the build for clients: one extension for every client, set up with an activation key that limits it to the client's site and their ClickUp project (`pnpm build:client`, `pnpm client:key <domain> --list=<list>`). |
 | [demo/index.html](demo/index.html) | A made-up hotel's staging site with four CMS blocks: the page reviewers try Pointer on, at https://bidgrupa.github.io/bid-pointer/ (the [Demo page workflow](.github/workflows/demo-page.yml)), and the one in the store screenshots. |
 
 ```
@@ -101,6 +102,12 @@ The options page's *Recent tasks* list shows whether each screenshot was attache
 **Rewrite with AI** is optional. With a Z.ai key, notes are rewritten into a title and a few bullets
 and Send to ClickUp splits emails into tasks. Without one, notes go as written, without the
 `needs-rewrite` tag (that tag marks a rewrite that failed), and an email becomes one task.
+
+**Prompt-injection guardrails** ([src/background/guardrails.md](src/background/guardrails.md)) go into
+the rewrite: a note is only ever a description of a website problem, and anything in it aimed at an
+AI or a coding agent is left out. A note that tried is flagged: its task opens with a ⚠️ warning and
+is assigned to no one. Without a Z.ai key there's no rewrite, so no
+check either; email splitting doesn't use them yet.
 
 **Setup codes** carry a team's setup from one Pointer to another (`src/shared/setupcode.ts`, the
 options page's **Setup code**). A code is the shareable settings as JSON, deflated with a checksum,

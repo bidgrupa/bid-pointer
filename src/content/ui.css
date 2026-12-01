@@ -650,6 +650,11 @@
   gap: 8px;
 }
 
+/* the client build: one project and one assignee, both from the activation key */
+.note-pickers[hidden] {
+  display: none;
+}
+
 .note-select {
   height: 40px;
   min-width: 0;

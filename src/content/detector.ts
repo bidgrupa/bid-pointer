@@ -4,6 +4,7 @@
  * footer credits the agency named in the settings, if one is. Activating asks the background to
  * inject the full Pointer (content.js) into this tab.
  */
+import { CLIENT_BUILD, onClientHost } from '../shared/client';
 import { creditDomains, creditsFooter, startsByItself, type FooterSample } from '../shared/site';
 import type { Msg, Settings } from '../shared/types';
 
@@ -65,7 +66,13 @@ async function siteRules(): Promise<{ sites: string[]; footerCredit: string }> {
   };
 }
 
-if (window.top === window) {
+if (window.top === window && CLIENT_BUILD) {
+  // the client build starts on the site its activation key is for, and only there
+  void chrome.storage.local.get('settings').then(({ settings }) => {
+    const domain = (settings as Partial<Settings> | undefined)?.clientDomain;
+    if (typeof domain === 'string' && onClientHost(domain, location.hostname)) activate();
+  });
+} else if (window.top === window) {
   void siteRules().then(({ sites, footerCredit }) => {
     if (startsByItself(location.hostname, sites)) activate();
     else if (creditDomains(footerCredit).length) watchForCredit(footerCredit);

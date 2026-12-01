@@ -9,7 +9,7 @@ import { attachFile, createTask, deleteTask, VIDEO_UPLOAD_MS } from './clickup';
 import { dataUrlToBlob } from './blob';
 import { getMembers } from './members';
 import { getProjects, recognizeProject } from './projects';
-import { effectiveZaiKey, getSettings, missingKeys, patchSettings } from './settings';
+import { effectiveZaiKey, getSettings, missingKeys, patchSettings, reporterOf } from './settings';
 import { splitEmail } from './zai';
 import { dueTimestamp, isOurDomain, planTasks, routeAssignees, sanitizeSplit, senderKey, teamDomains, ticketIsUrgent, type EmailPayload, type EmailSplit } from '../shared/email';
 import { ROUTING } from '../shared/routing';
@@ -108,7 +108,7 @@ export async function prepareEmail(email: EmailPayload): Promise<EmailPrepareRes
   ]);
   // a HubSpot ticket's owner, when ClickUp has them, gets what the agent shouldn't take
   const person = owner && String(owner.id) !== agentId ? owner : you;
-  const reporter = s.clickupUser?.username || s.clickupUser?.email || undefined;
+  const reporter = reporterOf(s);
   // a ticket HubSpot marks High or Urgent makes every task high priority
   const rules = { ...ROUTING, agent: Boolean(agentId) };
   const plans = split ? planTasks(split, rules).map((p) => (ticketIsUrgent(email) ? { ...p, priority: 'high' as const } : p)) : [];

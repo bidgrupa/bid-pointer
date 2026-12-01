@@ -1,0 +1,4 @@
+{
+  "_comment": "The client build's stand-in for src/data/projects.json (scripts/client.mjs): a client's project comes from its setup code, so it carries none of bid's project aliases.",
+  "aliases": {}
+}

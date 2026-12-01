@@ -19,7 +19,8 @@ export async function load(...files) {
     platform: 'node',
     outfile: out,
     logLevel: 'silent',
-    define: { __POINTER_BROWSER__: '"chrome"', __POINTER_BUILD__: '"test"' },
+    loader: { '.md': 'text' },
+    define: { __POINTER_BROWSER__: '"chrome"', __POINTER_BUILD__: '"test"', __POINTER_CLIENT__: 'false' },
   });
   return import(pathToFileURL(out).href);
 }

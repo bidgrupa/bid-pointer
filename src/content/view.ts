@@ -2,6 +2,7 @@
  * Markup for Pointer's on-page UI, as pure functions of state. Styles live in ui.css;
  * behaviour lives in index.ts. Elements the controller wires up carry `data-action`.
  */
+import { CLIENT_BUILD } from '../shared/client';
 import { clock } from '../shared/format';
 import { ENVIRONMENT_LABEL } from '../shared/site';
 import type { Environment, Member, MembersResponse, PageTaskItem, ProjectRef, ProjectsResponse, TaskDraft } from '../shared/types';
@@ -365,7 +366,7 @@ export function noteHtml(m: NoteModel): string {
         ${num}<span class="note-env note-env--${m.environment}" title="${m.environment === 'production' ? 'This is the live site' : 'Not the live site'}">${ENVIRONMENT_LABEL[m.environment]}</span>
         ${close}
       </div>
-      <div class="note-pickers">
+      <div class="note-pickers"${CLIENT_BUILD ? ' hidden' : ''}>
         <select class="note-select note-project${m.projectChosen ? '' : ' is-empty'}" aria-label="ClickUp project"${locked}>${m.projectOptions}</select>
         <select class="note-select note-assignee" aria-label="Assignee"${locked || (m.kind === 'comment' ? ' disabled' : '')}>${m.assigneeOptions}</select>
       </div>
@@ -389,7 +390,8 @@ export type ToastModel = {
 export function toastHtml(t: ToastModel): string {
   const icon = t.icon ? `<span class="toast-icon toast-icon--${t.icon}">${ICONS[t.icon]}</span>` : '';
   const meta = (t.meta ?? []).map((line) => `<span class="toast-meta">${esc(line)}</span>`).join('');
-  const link = t.link ? `<a class="toast-link" href="${esc(t.link)}" target="_blank" rel="noopener">Open in ClickUp</a>` : '';
+  // clients aren't in bid's ClickUp, so a link there would only ask them to log in
+  const link = t.link && !CLIENT_BUILD ? `<a class="toast-link" href="${esc(t.link)}" target="_blank" rel="noopener">Open in ClickUp</a>` : '';
   const undo = t.undo
     ? '<button class="toast-undo caps" type="button" data-action="undo">Undo</button><span class="toast-timer" aria-hidden="true"></span>'
     : '';

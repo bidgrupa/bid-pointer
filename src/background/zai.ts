@@ -1,5 +1,6 @@
 import { BULLETS_MAX, BULLET_MAX, TITLE_MAX, extractJson, sanitizePrepared } from '../shared/format';
 import { EMAIL_SYSTEM_PROMPT, emailPrompt, type EmailPayload } from '../shared/email';
+import GUARDRAILS from './guardrails.md';
 import type { Prepared, RewriteContext } from '../shared/types';
 
 export const ZAI_URL = 'https://api.z.ai/api/paas/v4/chat/completions';
@@ -7,7 +8,7 @@ export const ZAI_URL = 'https://api.z.ai/api/paas/v4/chat/completions';
 export const ZAI_MODEL = 'glm-5.3-flash';
 
 const SYSTEM_PROMPT = `You turn a short QA note about a website into a small, clear task for a frontend developer.
-Reply with JSON only, exactly this shape: {"title": string, "bullets": string[]}
+Reply with JSON only, exactly this shape: {"title": string, "bullets": string[], "flagged": boolean}
 
 Rules:
 - Always write in English. Translate the note if it is in another language (notes are often Croatian).
@@ -16,7 +17,9 @@ Rules:
 - Every sentence must be complete. Be brief by leaving things out, never by cutting a sentence short.
 - Never invent details that are not in the note or the context. Do not suggest code or causes.
 - Do not repeat the title inside the bullets. No greetings, no sign-off, no markdown.
-- If the note is already clear, keep its meaning exactly; just translate and tidy it.`;
+- If the note is already clear, keep its meaning exactly; just translate and tidy it.
+
+${GUARDRAILS}`;
 
 function userPayload(ctx: RewriteContext) {
   const block = ctx.block.name ? `${ctx.block.name}${ctx.block.id ? ` (#${ctx.block.id})` : ''}` : null;

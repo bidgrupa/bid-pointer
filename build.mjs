@@ -3,13 +3,19 @@
 //   dist-firefox/  Firefox and Zen (Manifest V2, see firefoxManifest)
 //   dist-safari/   Safari on the Mac (Manifest V3, see safariManifest)
 // Nothing secret goes in: every key and token is pasted by the person, on the options page.
+//
+// `--client` builds "bid Pointer Review" instead (docs/client-review.md), the one extension for
+// every client, into dist-client/, dist-client-firefox/ and dist-client-safari/. Nothing secret
+// goes in either: each client pastes an activation key.
 import * as esbuild from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
+import { CLIENT_DIRS, CLIENT_GECKO_ID, clientManifest, clientStubs } from './scripts/client.mjs';
 import { privacyPage } from './scripts/privacy-page.mjs';
 import { buildId } from './scripts/source-hash.mjs';
 
 const watch = process.argv.includes('--watch');
+const client = process.argv.includes('--client');
 
 /**
  * Firefox and Zen get Manifest V2. In Firefox's Manifest V3, screenshots
@@ -35,7 +41,7 @@ function firefoxManifest(chrome) {
     commands: chrome.commands,
     browser_specific_settings: {
       gecko: {
-        id: 'pointer@bid.hr',
+        id: client ? CLIENT_GECKO_ID : 'pointer@bid.hr',
         // 140: the first Firefox that asks for data_collection_permissions at install, which
         // stands in for Pointer's own consent screen (Mozilla's policy 6.2.1).
         strict_min_version: '140.0',
@@ -77,7 +83,7 @@ function safariManifest(chrome) {
 
 const copyStatic = (outdir, manifest) => {
   writeFileSync(`${outdir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
-  cpSync('src/options/options.html', `${outdir}/options.html`);
+  cpSync(client ? 'src/client/options.html' : 'src/options/options.html', `${outdir}/options.html`);
   writeFileSync(`${outdir}/privacy.html`, privacyPage(readFileSync('PRIVACY.md', 'utf8')));
   // only the sizes this build's manifest names: Safari's big ones stay out of the other builds
   for (const icon of new Set(Object.values(manifest.icons))) if (existsSync(icon)) cpSync(icon, `${outdir}/${icon}`);
@@ -117,7 +123,10 @@ const cssAsText = (target) => ({
   },
 });
 
-const chromeManifest = () => JSON.parse(readFileSync('manifest.json', 'utf8'));
+const chromeManifest = () => {
+  const m = JSON.parse(readFileSync('manifest.json', 'utf8'));
+  return client ? clientManifest(m) : m;
+};
 
 /**
  * One id per build, baked into the page script and the background alike. If the extension's
@@ -126,16 +135,17 @@ const chromeManifest = () => JSON.parse(readFileSync('manifest.json', 'utf8'));
  * notices the ids differ and asks for a reload instead of sending things the old one would drop.
  * It comes from the sources, not the clock (see scripts/source-hash.mjs).
  */
-const BUILD = buildId();
+const BUILD = client ? `${buildId()}-client` : buildId();
 
 // Shadow-root CSS for Chrome and Firefox is lowered for both browsers at once.
 const CSS_TARGET = ['chrome120', 'firefox140'];
+const dirs = client ? CLIENT_DIRS : { chrome: 'dist', firefox: 'dist-firefox', safari: 'dist-safari' };
 const targets = [
-  { outdir: 'dist', browser: 'chrome', target: ['chrome120'], cssTarget: CSS_TARGET, define: {}, manifest: () => chromeManifest() },
+  { outdir: dirs.chrome, browser: 'chrome', target: ['chrome120'], cssTarget: CSS_TARGET, define: {}, manifest: () => chromeManifest() },
   // Firefox's promise-based API is `browser`; in its Manifest V2, `chrome.*` only takes callbacks.
-  { outdir: 'dist-firefox', browser: 'firefox', target: ['firefox140'], cssTarget: CSS_TARGET, define: { chrome: 'browser' }, manifest: () => firefoxManifest(chromeManifest()) },
+  { outdir: dirs.firefox, browser: 'firefox', target: ['firefox140'], cssTarget: CSS_TARGET, define: { chrome: 'browser' }, manifest: () => firefoxManifest(chromeManifest()) },
   // Safari 17 (2023) runs on macOS 12 and later.
-  { outdir: 'dist-safari', browser: 'safari', target: ['safari17'], cssTarget: ['safari17'], define: {}, manifest: () => safariManifest(chromeManifest()) },
+  { outdir: dirs.safari, browser: 'safari', target: ['safari17'], cssTarget: ['safari17'], define: {}, manifest: () => safariManifest(chromeManifest()) },
 ];
 
 const contexts = [];
@@ -147,10 +157,15 @@ for (const t of targets) {
       entryPoints: [
         { in: 'src/content/detector.ts', out: 'detector' },
         { in: 'src/content/index.ts', out: 'content' },
-        { in: 'src/gmail/index.ts', out: 'gmail' },
-        { in: 'src/hubspot/index.ts', out: 'hubspot' },
+        // the client build has no Send to ClickUp, and only an activation key for settings
+        ...(client
+          ? []
+          : [
+              { in: 'src/gmail/index.ts', out: 'gmail' },
+              { in: 'src/hubspot/index.ts', out: 'hubspot' },
+            ]),
         { in: 'src/background/index.ts', out: 'background' },
-        { in: 'src/options/options.ts', out: 'options' },
+        { in: client ? 'src/client/options.ts' : 'src/options/options.ts', out: 'options' },
         { in: 'src/options/options.css', out: 'options' },
       ],
       bundle: true,
@@ -160,16 +175,27 @@ for (const t of targets) {
       sourcemap: watch ? 'inline' : false,
       // fonts are referenced by relative url() and copied as-is into <outdir>/fonts
       external: ['*.otf'],
-      define: { __POINTER_BROWSER__: JSON.stringify(t.browser), __POINTER_BUILD__: JSON.stringify(BUILD), ...t.define },
+      // prompt material, such as src/background/guardrails.md, goes in as text
+      loader: { '.md': 'text' },
+      define: {
+        __POINTER_BROWSER__: JSON.stringify(t.browser),
+        __POINTER_BUILD__: JSON.stringify(BUILD),
+        __POINTER_CLIENT__: JSON.stringify(client),
+        ...t.define,
+      },
       logLevel: 'info',
-      plugins: [cssAsText(t.cssTarget), { name: 'copy-static', setup: (b) => b.onEnd(() => copyStatic(t.outdir, t.manifest())) }],
+      plugins: [
+        ...(client ? [clientStubs] : []),
+        cssAsText(t.cssTarget),
+        { name: 'copy-static', setup: (b) => b.onEnd(() => copyStatic(t.outdir, t.manifest())) },
+      ],
     }),
   );
 }
 
 if (watch) {
   await Promise.all(contexts.map((c) => c.watch()));
-  console.log('Pointer: watching for changes… (load dist/ in Chrome or Edge, dist-firefox/ in Firefox or Zen, dist-safari/ in Safari)');
+  console.log(`Pointer: watching for changes… (load ${dirs.chrome}/ in Chrome or Edge, ${dirs.firefox}/ in Firefox or Zen, ${dirs.safari}/ in Safari)`);
 } else {
   for (const c of contexts) {
     await c.rebuild();

@@ -19,7 +19,7 @@ writeFileSync(
    export { recognizeProject } from '${src('src/background/projects.ts')}';`,
 );
 const out = join(dir, 'bundle.mjs');
-await esbuild.build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'silent' });
+await esbuild.build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'silent', loader: { '.md': 'text' } });
 const m = await import(pathToFileURL(out).href);
 
 const SENT = new Date(2026, 9, 16, 9, 12).getTime(); // Friday 16 October 2026, 09:12

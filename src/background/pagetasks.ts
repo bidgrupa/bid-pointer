@@ -9,10 +9,11 @@
  */
 import { dataUrlToBlob } from './blob';
 import { VIDEO_UPLOAD_MS, attachFile, createTask, deleteTask } from './clickup';
-import { effectiveZaiKey, getSettings, missingKeys, patchSettings } from './settings';
+import { effectiveZaiKey, getSettings, missingKeys, patchSettings, reporterOf } from './settings';
 import { forgetTask, rememberTask } from './taskindex';
 import { rewrite } from './zai';
-import { buildPageDescription, pageTaskTitle, shotName, videoName } from '../shared/format';
+import { clientTags } from '../shared/client';
+import { buildPageDescription, isFlagged, pageTaskTitle, shotName, videoName } from '../shared/format';
 import { factsFor } from '../shared/match';
 import type {
   PageInfo,
@@ -266,7 +267,7 @@ async function composePage(key: string, opts: { omitTechnical: boolean }): Promi
     });
   }
 
-  const reporter = s.clickupUser?.username || s.clickupUser?.email || undefined;
+  const reporter = reporterOf(s);
   const draft: TaskDraft = {
     name: pageTaskTitle(task.page),
     description: buildPageDescription({ ...task, items, omitTechnical: opts.omitTechnical, ...(reporter ? { reporter } : {}) }),
@@ -293,14 +294,16 @@ export async function publishPageTask(key: string, opts: { omitTechnical: boolea
   const { s, task, project, items, unrewritten, rewriteError } = r.c;
   const name = edited?.name.trim() || r.c.draft.name;
   const markdown_description = edited ? edited.description : r.c.draft.description;
-  const assigneeId = Number(task.assigneeId);
+  // a note that tried to instruct an AI (background/guardrails.md) goes to no one
+  const flagged = isFlagged(markdown_description);
+  const assigneeId = flagged ? 0 : Number(task.assigneeId);
   let created;
   try {
     created = await createTask(s.clickupToken, project.listId, {
       name,
       markdown_description,
       assignees: Number.isFinite(assigneeId) && assigneeId > 0 ? [assigneeId] : [],
-      tags: ['pointer', task.page.environment ?? 'staging', ...(unrewritten ? ['needs-rewrite'] : [])],
+      tags: ['pointer', task.page.environment ?? 'staging', ...(unrewritten ? ['needs-rewrite'] : []), ...clientTags()],
     });
   } catch (e) {
     return { ok: false, stage: 'task', error: errMsg(e) };

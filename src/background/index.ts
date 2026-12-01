@@ -2,18 +2,20 @@ import { dataUrlToBlob } from './blob';
 import { captureAndMark } from './capture';
 import { VIDEO_UPLOAD_MS, attachFile, createTask, deleteTask } from './clickup';
 import { addComment, findOpenTask, undoComment } from './comments';
+import { clientProjects, clientRefusal, mayStartOn } from './client';
 import { attachEmailFile, fetchFile, prepareEmail, publishEmail, undoEmail } from './email';
 import { getMembers } from './members';
 import { addNote, discardPageTask, getPageTask, preparePageTask, publishPageTask, removeNote, undoPublish, updateNote } from './pagetasks';
 import { bestSuggestion, getProjects, suggest } from './projects';
 import { keepBidSetup, olderThan } from './migrate';
 import { handleSeo } from './seo';
-import { effectiveZaiKey, getSettings, missingKeys, patchSettings } from './settings';
+import { effectiveZaiKey, getSettings, missingKeys, patchSettings, reporterOf } from './settings';
 import { forgetTask, rememberTask } from './taskindex';
 import { technicalDataAllowed } from './technical';
 import { rewrite } from './zai';
+import { CLIENT_BUILD, clientTags } from '../shared/client';
 import { teamDomains } from '../shared/email';
-import { buildCommentText, buildDescription, fallbackTitle, slugify } from '../shared/format';
+import { buildCommentText, buildDescription, fallbackTitle, isFlagged, slugify } from '../shared/format';
 import { factsFor } from '../shared/match';
 import type {
   CaptureResponse,
@@ -40,7 +42,10 @@ const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 (globalThis as unknown as { __pointer: unknown }).__pointer = { captureAndMark, dataUrlToBlob, toggleActiveTab };
 
 chrome.runtime.onMessage.addListener((msg: Msg, sender, sendResponse) => {
-  handle(msg, sender).then(sendResponse, (e) => sendResponse({ ok: false, stage: 'task', error: errMsg(e) }));
+  // the client build answers only its client's site (clientRefusal); the regular build, everyone
+  clientRefusal(msg, sender)
+    .then((refused) => (refused ? { ok: false, stage: 'task', error: refused } : handle(msg, sender)))
+    .then(sendResponse, (e) => sendResponse({ ok: false, stage: 'task', error: errMsg(e) }));
   return true; // async response
 });
 
@@ -66,6 +71,7 @@ chrome.commands.onCommand.addListener((command) => {
  * it doesn't recognise), they start it by hand.
  */
 async function togglePointMode(tabId: number) {
+  if (!(await mayStartOn(tabId))) return; // the client build, off its client's site
   const toggle = () => chrome.tabs.sendMessage(tabId, { type: 'pointer:toggle' } satisfies Msg);
   try {
     if (await toggle()) return;
@@ -108,14 +114,15 @@ async function handle(msg: Msg, sender: chrome.runtime.MessageSender): Promise<u
       const res: InitResponse = {
         keysOk: missing.length === 0,
         missing,
-        user: s.clickupUser,
-        remembered: s.hostProjects[msg.projectKey] ?? null,
+        // the client build never names the ClickUp account behind its key, and has its one project
+        user: CLIENT_BUILD ? null : s.clickupUser,
+        remembered: CLIENT_BUILD ? s.clientProject : (s.hostProjects[msg.projectKey] ?? null),
         reviewBeforeSend: s.reviewBeforeSend,
         pageTask: s.pageTask,
         commentMode: s.commentMode,
         seoCheck: s.seoCheck,
         sites: s.sites,
-        ours: teamDomains({ email: s.clickupUser?.email, footerCredit: s.footerCredit }),
+        ours: CLIENT_BUILD ? [] : teamDomains({ email: s.clickupUser?.email, footerCredit: s.footerCredit }),
         defaultAssignee: Number(s.assigneeId) > 0 ? { id: Number(s.assigneeId), name: s.assigneeName || `User ${s.assigneeId}` } : null,
         shortcut: await pointShortcut(),
         // scripts/smoke*.mjs set __pointerBuild to act out a background left over from an older build
@@ -130,6 +137,8 @@ async function handle(msg: Msg, sender: chrome.runtime.MessageSender): Promise<u
       return { ok: true };
     }
     case 'pointer:members': {
+      // the client's notes go to the assignee in its key; the client never sees bid's team
+      if (CLIENT_BUILD) return { members: [] } satisfies MembersResponse;
       const s = await getSettings();
       if (!s.clickupToken) return { members: [], error: 'Add your ClickUp token in the options' } satisfies MembersResponse;
       try {
@@ -141,6 +150,7 @@ async function handle(msg: Msg, sender: chrome.runtime.MessageSender): Promise<u
     case 'pointer:projects': {
       const s = await getSettings();
       if (!s.clickupToken) return { all: [], suggested: [], best: null, error: 'Add your ClickUp token in the options' } satisfies ProjectsResponse;
+      if (CLIENT_BUILD) return clientProjects(s); // only the list in the activation key
       try {
         const all = await getProjects(s.clickupToken, s.spaceId);
         return { all, suggested: suggest(msg.page, all), best: bestSuggestion(msg.page, all) } satisfies ProjectsResponse;
@@ -274,7 +284,7 @@ async function compose(sub: NoteSubmission, s: Settings, as: 'task' | 'comment' 
       prepared = null;
     }
   }
-  const reporter = s.clickupUser?.username || s.clickupUser?.email || undefined;
+  const reporter = reporterOf(s);
   const omitTechnical = !(await technicalDataAllowed());
   const full = { ...sub, prepared, omitTechnical, ...(reporter ? { reporter } : {}) };
   return {
@@ -298,9 +308,11 @@ async function submit(sub: NoteSubmission): Promise<SubmitResult> {
   const markdown_description = draft.description;
   // staging / production / local, so live-site bugs can be filtered and spotted in lists
   // "needs-rewrite" marks a rewrite that failed, not one that was never asked for (no Z.ai key)
-  const tags = ['pointer', sub.page.environment ?? 'staging', ...(rewritten || !effectiveZaiKey(s) ? [] : ['needs-rewrite'])];
+  const tags = ['pointer', sub.page.environment ?? 'staging', ...(rewritten || !effectiveZaiKey(s) ? [] : ['needs-rewrite']), ...clientTags()];
+  // a note that tried to instruct an AI (background/guardrails.md) goes to no one, coding agents least of all
+  const flagged = isFlagged(markdown_description);
   // the person picked in the note; notes from before the picker existed fall back to the default
-  const assigneeId = Number(sub.assigneeId ?? s.assigneeId);
+  const assigneeId = flagged ? 0 : Number(sub.assigneeId ?? s.assigneeId);
 
   let created;
   try {

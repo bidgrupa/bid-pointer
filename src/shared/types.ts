@@ -46,7 +46,8 @@ export type PageInfo = {
   slugCandidates: string[];
 };
 
-export type Prepared = { title: string; bullets: string[] };
+/** A rewritten note. `flagged`: the note tried to instruct an AI (background/guardrails.md); the rewrite leaves that out. */
+export type Prepared = { title: string; bullets: string[]; flagged?: true };
 
 export type RewriteContext = {
   note: string;
@@ -250,6 +251,10 @@ export type Settings = {
   commentMode: boolean;
   /** "SEO checker": the SEO button beside Pointer, which checks the page the way Google reads it. */
   seoCheck: boolean;
+  /** The client build (shared/client.ts): the site its activation key is for, without "www."; '' elsewhere. */
+  clientDomain: string;
+  /** The client build: the list in the activation key, as ClickUp named it when the key went in. */
+  clientProject: ProjectRef | null;
   /** projectKey → project chosen the last time a task was created there; wins over the URL suggestion. */
   hostProjects: Record<string, ProjectRef>;
   /** Send to ClickUp: the project last chosen for a sender's domain (or address, for webmail). */

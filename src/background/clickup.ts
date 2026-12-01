@@ -76,6 +76,20 @@ export async function fetchProjects(token: string, spaceId: string): Promise<{ p
   return { projects: projects.sort((a, b) => a.label.localeCompare(b.label)), scopes };
 }
 
+type ListDetails = { id: string; name: string; folder?: { name?: string; hidden?: boolean }; space?: { id?: string } };
+
+/**
+ * One list as a project, the way fetchProjects names them: "Folder › List", or the list alone when
+ * it isn't in a folder (ClickUp gives those a hidden folder); and the space it's in. Fails when the
+ * token can't see it.
+ */
+export async function fetchList(token: string, listId: string): Promise<{ project: ProjectRef; spaceId: string }> {
+  const l = await cu<ListDetails>(token, `/list/${listId}`);
+  const folder = l.folder && !l.folder.hidden ? (l.folder.name ?? '').trim() : '';
+  const name = l.name.trim();
+  return { project: { listId: String(l.id), label: folder ? `${folder} › ${name}` : name }, spaceId: l.space?.id ? String(l.space.id) : '' };
+}
+
 type TeamMember = { user?: { id?: number; username?: string | null; email?: string | null } };
 
 /** Everyone in the workspaces the token can see, by name. Pending invites without a name fall back to their email. */

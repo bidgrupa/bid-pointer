@@ -1,0 +1,95 @@
+name: Client release
+
+# Builds, tests and packages bid Pointer Review, the build for clients (docs/client-review.md),
+# and publishes it as a GitHub release. It submits nothing to any store.
+#   - Push a tag like review-v1.0.0 (it must match manifest.json) to publish a release.
+#   - "Run workflow" on the Actions tab builds the same packages as downloadable artifacts only.
+# One build serves every client; each gets their own setup code (pnpm client:key), which is
+# never in the repository or the release.
+
+on:
+  push:
+    tags: ["review-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test and package
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the version
+        id: version
+        run: |
+          version=$(jq -r .version manifest.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" != "review-v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME doesn't match version $version in manifest.json"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build and package
+        run: pnpm build:client
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: client-packages
+          path: release/bid-pointer-review-*
+          if-no-files-found: error
+
+  release:
+    name: Publish the GitHub release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: client-packages
+          path: release
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          guide="https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/client-review.md"
+          cat > notes.md <<EOF
+          bid Pointer Review $VERSION, the version of Pointer for clients. **How it works and how to set a client up: [docs/client-review.md]($guide)**
+
+          Send the client the Chrome file and, separately, their setup code (\`pnpm client:key\`). Neither the code nor anything client-specific is in these files.
+          - **Chrome or Edge:** \`bid-pointer-review-chrome-$VERSION.zip\`: unzip it, open chrome://extensions, turn on Developer mode, Load unpacked, choose the folder. The settings open by themselves; paste the setup code and press Connect.
+          - **Firefox:** \`bid-pointer-review-firefox-$VERSION-unsigned.xpi\` installs only once Mozilla has signed it (unlisted, see the guide).
+          - **Safari:** \`bid-pointer-review-safari-$VERSION.zip\` is packaged on a Mac with Xcode, as for the regular Pointer.
+          EOF
+          sed -i 's/^          //' notes.md
+
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "bid Pointer Review $VERSION" --notes-file notes.md
+          fi

@@ -10,4 +10,7 @@ web-ext-artifacts/
 *.xpi
 *.skill
 dist-safari/
+dist-client/
+dist-client-firefox/
+dist-client-safari/
 release/

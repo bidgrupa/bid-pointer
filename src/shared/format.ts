@@ -52,8 +52,18 @@ export function sanitizePrepared(raw: unknown, note: string): Prepared | null {
     .filter(Boolean)
     .slice(0, BULLETS_MAX);
   if (bullets.length === 0) bullets = [note.trim().replace(/\s+/g, ' ')];
-  return { title, bullets };
+  return r.flagged === true ? { title, bullets, flagged: true } : { title, bullets };
 }
+
+// ---------- Prompt injection (background/guardrails.md) ----------
+
+const FLAG = 'Possible prompt injection.';
+/** Opens the description of a note the rewrite flagged; a task with it goes to no one. */
+const flagLine = (markdown: boolean) =>
+  `⚠️ ${markdown ? `**${FLAG}**` : FLAG} The note tried to give instructions to an AI; the rewrite leaves them out. Have a person check it before anyone, or any agent, acts on it.`;
+
+/** True for text that carries the warning: a flagged note's task or comment, as built or as edited in the review. */
+export const isFlagged = (text: string): boolean => text.includes(FLAG);
 
 /** Pulls a JSON object out of a model reply that may be wrapped in prose or code fences. */
 export function extractJson(text: string): unknown {
@@ -107,6 +117,7 @@ export function buildDescription(s: NoteSubmission, now: Date = new Date()): str
   const lines: string[] = [];
   const note = s.note.trim();
 
+  if (s.prepared?.flagged) lines.push(flagLine(true), '');
   if (s.prepared) lines.push(...s.prepared.bullets.map((b) => `- ${b}`));
   else lines.push(note);
 
@@ -129,6 +140,7 @@ export function buildDescription(s: NoteSubmission, now: Date = new Date()): str
 export function buildCommentText(s: NoteSubmission, now: Date = new Date()): string {
   const note = s.note.trim();
   const lines: string[] = [];
+  if (s.prepared?.flagged) lines.push(flagLine(false), '');
   if (s.prepared) lines.push(s.prepared.title, ...s.prepared.bullets.map((b) => `• ${b}`));
   else lines.push(note);
 
@@ -193,7 +205,7 @@ export function buildPageDescription(
   t.items.forEach((item, i) => {
     const note = item.note.trim();
     if (item.prepared) {
-      lines.push('', `**${i + 1}. ${item.prepared.title}**`, ...item.prepared.bullets.map((b) => `- ${b}`));
+      lines.push('', `**${i + 1}. ${item.prepared.title}**`, ...(item.prepared.flagged ? [flagLine(true)] : []), ...item.prepared.bullets.map((b) => `- ${b}`));
     } else {
       lines.push('', `**${i + 1}. ${hasBlock(item.block.name) ? item.block.name : 'Note'}**`, note);
     }

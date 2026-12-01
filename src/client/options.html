@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bid Pointer Review</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <!--
+      The client build's settings (src/shared/client.ts): a setup code from bid, and nothing to set by
+      hand. "your website" becomes the code's domain once it's connected.
+    -->
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <svg class="mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="5.25" />
+          <path d="M10 1.75v3M10 15.25v3M1.75 10h3M15.25 10h3" />
+          <circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none" />
+        </svg>
+        <div>
+          <h1>bid Pointer Review</h1>
+          <p>Click anything on <span class="js-site">your website</span>, say what's wrong, and bid gets it as a task with a marked-up screenshot.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="activationGroup" class="group" aria-labelledby="activation-title">
+        <div class="group-head">
+          <h2 id="activation-title">Setup code</h2>
+          <p>bid sent you a code that connects Pointer to your project. Paste it here once, and you're ready.</p>
+        </div>
+        <div class="group-body">
+          <!-- spaced like the page's other rows -->
+          <div id="activateForm" class="group-body">
+            <div class="field">
+              <label for="activationKey">Paste your setup code</label>
+              <textarea id="activationKey" class="textarea" rows="3" spellcheck="false" autocomplete="off" placeholder="PTRK1.…"></textarea>
+              <p id="activationStatus" class="status" role="status"></p>
+            </div>
+            <!-- the agreement line stays close to the button it's about -->
+            <div class="field">
+              <div class="actions">
+                <button id="activate" class="btn btn--primary" type="button">Connect</button>
+                <button id="activateCancel" class="btn" type="button" hidden>Cancel</button>
+              </div>
+              <p class="help">By connecting, you agree to what Pointer sends, below.</p>
+            </div>
+          </div>
+
+          <div id="activeDone" class="connected" hidden>
+            <span class="connected-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7" /></svg>
+            </span>
+            <div class="connected-body">
+              <p class="connected-title">Connected to <span id="projectName"></span></p>
+              <p class="help">Pointer works on <span class="js-site"></span>. Open it and click Pointer in the bottom-right corner<span id="shortcutHint"></span>, click anything, say what's wrong and press Enter: bid gets it as a task, with a screenshot.</p>
+              <div class="actions">
+                <a id="openSite" class="btn btn--primary" target="_blank" rel="noopener"></a>
+              </div>
+            </div>
+            <button id="changeKey" class="btn btn--small" type="button">Change setup code</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Once connected: whether notes are rewritten, and a way to see Z.ai answer. The key itself stays out of sight. -->
+      <section id="zaiGroup" class="group" aria-labelledby="zai-title" hidden>
+        <div class="group-head">
+          <h2 id="zai-title">Rewrite with AI</h2>
+          <p>Z.ai's GLM model turns each note into a short title and a few clear bullets in English before it goes to bid.</p>
+        </div>
+        <div class="group-body">
+          <p id="zaiState" class="callout"></p>
+          <div id="zaiTest" class="actions">
+            <button id="testZai" class="btn" type="button">Test rewrite</button>
+            <span id="zaiStatus" class="status" role="status"></span>
+          </div>
+          <div id="zaiSample" class="sample" hidden></div>
+        </div>
+      </section>
+
+      <section id="consentGroup" class="group" aria-labelledby="consent-title">
+        <div class="group-head">
+          <h2 id="consent-title">What Pointer sends, and where</h2>
+          <p>Pointer has no server of its own. It sends things only when you send a note, and only to bid's ClickUp, where bid's team picks them up.</p>
+        </div>
+        <div class="group-body">
+          <ul class="consent-list">
+            <li><b>To bid's ClickUp, when you send a note:</b> what you wrote, a screenshot of the page with the spot marked (or your screen recording instead), the page's address and title, the text of what you clicked and where it sits on the page, and your browser and window size.</li>
+            <li id="consentZai"><b>To Z.ai, to tidy a note into a short task:</b> its text, with the page's address and title and what you clicked. Never screenshots or recordings.</li>
+            <li><b>Nowhere else:</b> Pointer works only on <span class="js-site">the website your setup code is for</span>, and collects no analytics.</li>
+          </ul>
+          <p class="consent-privacy"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
