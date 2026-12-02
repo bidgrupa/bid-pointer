@@ -90,8 +90,10 @@ applies; where it differs:
 - **Permissions:** `storage`, `activeTab`, `scripting` and `<all_urls>`, justified as for the regular
   Pointer. For `<all_urls>`: each client's site is only known from their setup code; anywhere else the
   page script compares the address with it and stops. No `unlimitedStorage` (no page tasks).
-- **Data use:** website content, web history (the page's address) and authentication information (the
-  ClickUp token and Z.ai key in the code). No personal information: tasks name "the client (domain)".
+- **Data use:** website content (screenshots, recordings, the clicked element's text), web history (the
+  page's address and title), user activity (which element was clicked, and where) and authentication
+  information (the ClickUp token and Z.ai key in the code). No personal information: tasks name "the
+  client (domain)".
 - **Graphics:** in bid's Figma (bid - Lattice, page "graphic", section "Chrome Web Store: bid Pointer
   Review"): the icon, the small promo tile and five screenshots of the real extension on the made-up
   hotel site. The icon is the one `scripts/make-icons.mjs` draws (`icons/review/store-128.png`).
