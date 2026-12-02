@@ -55,15 +55,18 @@ const STYLE = `
   th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   th { font-weight: 600; }`;
 
-/** The whole page: self-contained, so the same file works inside Pointer and on any web host. */
-export function privacyPage(markdown) {
+/**
+ * The whole page: self-contained, so the same file works inside Pointer and on any web host.
+ * The client build passes its own policy (PRIVACY-REVIEW.md) and title.
+ */
+export function privacyPage(markdown, { title = 'bid Pointer privacy policy', source = 'PRIVACY.md' } = {}) {
   return `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>bid Pointer privacy policy</title>
-    <!-- Rendered from PRIVACY.md by scripts/privacy-page.mjs; edit that file, not this one. -->
+    <title>${esc(title)}</title>
+    <!-- Rendered from ${esc(source)} by scripts/privacy-page.mjs; edit that file, not this one. -->
     <style>${STYLE}
     </style>
   </head>

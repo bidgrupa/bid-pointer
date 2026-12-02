@@ -120,11 +120,13 @@ test('the regular build is no client build', () => {
   assert.equal(m.clientReporter('example.com'), 'the client (example.com)');
 });
 
-test("the client build's manifest has its own name and id, and no Gmail or HubSpot", () => {
+test("the client build's manifest has its own name, id and icons, no Gmail or HubSpot, and no unlimitedStorage", () => {
   const chrome = {
     name: 'bid Pointer',
     key: 'MIIB…',
     description: 'x',
+    icons: { 16: 'icons/16.png', 48: 'icons/48.png', 128: 'icons/128.png' },
+    permissions: ['storage', 'unlimitedStorage', 'activeTab', 'scripting'],
     content_scripts: [
       { matches: ['<all_urls>'], js: ['detector.js'] },
       { matches: ['https://mail.google.com/*'], js: ['gmail.js'] },
@@ -139,4 +141,6 @@ test("the client build's manifest has its own name and id, and no Gmail or HubSp
     c.content_scripts.map((s) => s.js[0]),
     ['detector.js'],
   );
+  assert.deepEqual(c.permissions, ['storage', 'activeTab', 'scripting'], 'only page tasks need unlimitedStorage');
+  assert.ok(Object.values(c.icons).every((p) => p.startsWith('icons/review/')), 'its own icons');
 });

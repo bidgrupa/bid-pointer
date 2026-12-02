@@ -74,6 +74,30 @@ regular Pointer's `v*` tags do that). "Run workflow" on the Actions tab builds t
 The settings page opens by itself after installing. The client pastes the code and presses Connect.
 **Change setup code** takes another one, for instance with a new token, another list or another site.
 
+## Chrome Web Store
+
+bid Pointer Review is its own store item, apart from the regular Pointer: upload
+`release/bid-pointer-review-chrome-<version>.zip`. Most of [CHROMEWEBSTORE.md](../CHROMEWEBSTORE.md)
+applies; where it differs:
+
+- **Visibility:** Unlisted. Without a setup code it does nothing, so it shouldn't turn up in search.
+  Clients get the link from bid.
+- **Category:** Productivity › Workflow & Planning. **Homepage:** `https://bid.agency`.
+  **Support:** `https://bid.agency/kontaktirajte-nas`.
+- **Privacy policy:** `https://github.com/bidgrupa/bid-pointer/blob/main/PRIVACY-REVIEW.md`. It's
+  the client build's own ([PRIVACY-REVIEW.md](../PRIVACY-REVIEW.md), also its `privacy.html`): its
+  notes go to bid, not to the user's own ClickUp.
+- **Permissions:** `storage`, `activeTab`, `scripting` and `<all_urls>`, justified as for the regular
+  Pointer. For `<all_urls>`: each client's site is only known from their setup code; anywhere else the
+  page script compares the address with it and stops. No `unlimitedStorage` (no page tasks).
+- **Data use:** website content, web history (the page's address) and authentication information (the
+  ClickUp token and Z.ai key in the code). No personal information: tasks name "the client (domain)".
+- **Graphics:** in bid's Figma (bid - Lattice, page "graphic", section "Chrome Web Store: bid Pointer
+  Review"): the icon, the small promo tile and five screenshots of the real extension on the made-up
+  hotel site. The icon is the one `scripts/make-icons.mjs` draws (`icons/review/store-128.png`).
+- **Test instructions:** a setup code for a site the reviewers can open, sending to a test list (never a
+  client's project). The code goes in the dashboard only, never in the repository.
+
 ## What the key does and doesn't protect
 
 The key is encrypted. Without the extension it's unreadable, so the token isn't exposed in the email
@@ -99,7 +123,8 @@ build differs:
 
 | File | |
 |---|---|
-| `scripts/client.mjs` | The manifest changes: name, no `key`, no Gmail or HubSpot, its own Firefox id. The page script still runs everywhere, since the site is only known from the key, and starts Pointer on that site alone. Host access stays `<all_urls>`, because screenshots need it. |
+| `scripts/client.mjs` | The manifest changes: name and icons (`icons/review/`, drawn by `scripts/make-icons.mjs`), no `key`, no Gmail or HubSpot, no `unlimitedStorage`, its own Firefox id. The page script still runs everywhere, since the site is only known from the key, and starts Pointer on that site alone. Host access stays `<all_urls>`, because screenshots need it. |
+| `PRIVACY-REVIEW.md` | Its privacy policy, rendered into its `privacy.html` instead of PRIVACY.md. Firefox's data declaration (`build.mjs`) leaves out emails and personal information. |
 | `src/client/stubs/` | What the client build uses instead of bid's own data (`clientStubs` in `scripts/client.mjs`): no project aliases, no pre-1.0 setup with bid's ClickUp ids, no Send to ClickUp routing. Nothing specific ships in the client build; it all comes from the setup code. |
 | `src/shared/activation.ts` | Activation keys: `PTRK1.` + AES-GCM. |
 | `src/shared/client.ts` | The client build at run time: the fixed settings, where it may run, its tag and reporter. |

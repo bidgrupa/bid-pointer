@@ -10,7 +10,7 @@
 import * as esbuild from 'esbuild';
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
-import { CLIENT_DIRS, CLIENT_GECKO_ID, clientManifest, clientStubs } from './scripts/client.mjs';
+import { CLIENT_DIRS, CLIENT_GECKO_ID, CLIENT_PRIVACY, clientManifest, clientStubs } from './scripts/client.mjs';
 import { privacyPage } from './scripts/privacy-page.mjs';
 import { buildId } from './scripts/source-hash.mjs';
 
@@ -52,7 +52,11 @@ function firefoxManifest(chrome) {
           // their images and files, and (HubSpot) the ticket's name, owner and contact. The SEO
           // check sends the findings ticked on a page: its address, tags and texts. The person's
           // own ClickUp token and Z.ai key go to those services with every request.
-          required: ['authenticationInfo', 'browsingActivity', 'websiteContent', 'websiteActivity', 'personalCommunications', 'personallyIdentifyingInfo'],
+          // The client build has no emails or tickets and names no one, so it declares neither
+          // personal communications nor identifying information (PRIVACY-REVIEW.md).
+          required: client
+            ? ['authenticationInfo', 'browsingActivity', 'websiteContent', 'websiteActivity']
+            : ['authenticationInfo', 'browsingActivity', 'websiteContent', 'websiteActivity', 'personalCommunications', 'personallyIdentifyingInfo'],
           // The browser and window size in the task footer; Firefox only allows this as optional,
           // and Pointer leaves it out for anyone who declines.
           optional: ['technicalAndInteraction'],
@@ -73,9 +77,10 @@ function firefoxManifest(chrome) {
  */
 function safariManifest(chrome) {
   const { key, background, ...rest } = chrome;
+  const iconDir = chrome.icons[128].replace(/128\.png$/, ''); // icons/ or the client build's icons/review/
   return {
     ...rest,
-    icons: { ...chrome.icons, 512: 'icons/512.png', 1024: 'icons/1024.png' },
+    icons: { ...chrome.icons, 512: `${iconDir}512.png`, 1024: `${iconDir}1024.png` },
     background: { scripts: ['background.js'] },
     browser_specific_settings: { safari: { strict_min_version: '17.0' } },
   };
@@ -84,7 +89,10 @@ function safariManifest(chrome) {
 const copyStatic = (outdir, manifest) => {
   writeFileSync(`${outdir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
   cpSync(client ? 'src/client/options.html' : 'src/options/options.html', `${outdir}/options.html`);
-  writeFileSync(`${outdir}/privacy.html`, privacyPage(readFileSync('PRIVACY.md', 'utf8')));
+  const privacy = client
+    ? privacyPage(readFileSync(CLIENT_PRIVACY, 'utf8'), { title: 'bid Pointer Review privacy policy', source: CLIENT_PRIVACY })
+    : privacyPage(readFileSync('PRIVACY.md', 'utf8'));
+  writeFileSync(`${outdir}/privacy.html`, privacy);
   // only the sizes this build's manifest names: Safari's big ones stay out of the other builds
   for (const icon of new Set(Object.values(manifest.icons))) if (existsSync(icon)) cpSync(icon, `${outdir}/${icon}`);
   if (existsSync('fonts')) cpSync('fonts', `${outdir}/fonts`, { recursive: true });
