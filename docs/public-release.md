@@ -11,7 +11,7 @@ including a public repository, so the GitHub link to PRIVACY.md is the privacy p
 |---|---|---|
 | Chrome, Edge | Chrome Web Store, **Unlisted** | Anyone with the link can install it (BID's people and clients), it doesn't show up in search, and updates install automatically. Edge users install from the same link. As for webpify. |
 | Firefox, Zen | addons.mozilla.org, **listed** | AMO has no link-only option: an add-on is either listed (public, searchable) or self-distributed, which needs an update feed of bid's own for updates. Listed, as for webpify, gives one-click installs and automatic updates from AMO. The add-on ID `pointer@bid.hr` already exists with unlisted versions, so the copies colleagues have update from the listing and keep their settings. |
-| Safari (Mac) | not yet | The Mac App Store needs an Apple Developer membership as an organisation, an Xcode project and App Review. webpify's docs/public-release.md, "Mac App Store", is the way when it's time; `bid-pointer-safari-<v>.zip` is already in every release. |
+| Safari (Mac) | no store | Safari only installs extensions that come inside a Mac app, which means the Mac App Store. bid Pointer Review, the build for clients, is the one that goes there ([docs/client-review.md](client-review.md#mac-app-store)); the regular Pointer runs in Safari as a temporary extension (INSTALL.md), from `bid-pointer-safari-<v>.zip` in every release. |
 
 ## Before the first store submission
 

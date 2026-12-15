@@ -13,7 +13,7 @@ Putting Pointer in the stores the first time is described in [docs/public-releas
 |---|---|
 | `bid-pointer-chrome-<v>.zip` | The Chrome Web Store and Edge Add-ons. Also Chrome and Edge without a store: unzip and "Load unpacked". |
 | `bid-pointer-firefox-<v>-unsigned.xpi` | addons.mozilla.org, which signs it. Without a store, Firefox and Zen only take it as a temporary add-on. |
-| `bid-pointer-safari-<v>.zip` | App Store Connect's packager, or Safari's "Add Temporary Extension…" for a day. |
+| `bid-pointer-safari-<v>.zip` | Safari's "Add Temporary Extension…" for a day. (bid Pointer Review is the Pointer on the Mac App Store: [docs/client-review.md](docs/client-review.md#mac-app-store).) |
 | `bid-pointer-source-<v>.zip` | The source at the tag. Mozilla's reviewers rebuild the Firefox add-on from it. |
 
 ## Making a release

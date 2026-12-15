@@ -52,6 +52,11 @@ jobs:
       - name: Build and package
         run: pnpm build:client
 
+      # The Mac app's Xcode project names every file of dist-client-safari/ it packs, so a new file
+      # in the build would be missing from the Mac App Store app (docs/client-review.md).
+      - name: Check the Safari app project
+        run: node scripts/safari.mjs --check
+
       - uses: actions/upload-artifact@v7
         with:
           name: client-packages
@@ -83,7 +88,7 @@ jobs:
           Send the client the Chrome file and, separately, their setup code (\`pnpm client:key\`). Neither the code nor anything client-specific is in these files.
           - **Chrome or Edge:** \`bid-pointer-review-chrome-$VERSION.zip\`: unzip it, open chrome://extensions, turn on Developer mode, Load unpacked, choose the folder. The settings open by themselves; paste the setup code and press Connect.
           - **Firefox:** \`bid-pointer-review-firefox-$VERSION-unsigned.xpi\` installs only once Mozilla has signed it (unlisted, see the guide).
-          - **Safari:** \`bid-pointer-review-safari-$VERSION.zip\` is packaged on a Mac with Xcode, as for the regular Pointer.
+          - **Safari:** from the Mac App Store, once it's there; this version goes there by hand from a Mac (see the guide). \`bid-pointer-review-safari-$VERSION.zip\` installs for a day with Safari's "Add Temporary Extension…".
           EOF
           sed -i 's/^          //' notes.md
 
