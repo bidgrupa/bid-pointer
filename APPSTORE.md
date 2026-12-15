@@ -14,7 +14,7 @@ The Xcode project is [safari/bid Pointer/](safari/bid%20Pointer/).
 - **Platforms:** macOS
 - **Name:** bid Pointer. Shown on the App Store, at most 30 characters, and unique on the store: App Store Connect says so when the name is taken.
 - **Primary language:** English (U.K.), as webpify's, matching the British spelling of BID's docs.
-- **Bundle ID:** `agency.bid.pointer`. The extension inside it is `agency.bid.pointer.Extension`. Xcode registers both the first time it signs the project (docs/public-release.md, "The Xcode project"). Both are permanent: Safari keeps Pointer's settings under the extension's ID.
+- **Bundle ID:** `agency.bid.pointer`. The extension inside it is `agency.bid.pointer.Extension`. Register both first: the list only offers registered IDs (docs/public-release.md, "App record"). Both are permanent: Safari keeps Pointer's settings under the extension's ID.
 - **SKU:** `bid-pointer`. Never shown to users.
 - **User access:** Full Access.
 

@@ -186,12 +186,15 @@ There are two targets, **bid Pointer** (the app) and **bid Pointer Extension**. 
 
 **New files in the build.** The project names each top-level file of `dist-safari/` (folders such as `icons/` and `fonts/` go in whole), so a new file, such as a new entry point in build.mjs, would be left out of the app without a word. `pnpm safari`, and the release workflow's "Check the Safari app project" step, stop when that happens and say how to add it.
 
-**Trying it on a Mac:** sign in to Xcode with an Apple Account in BID's team (section 1), run `pnpm safari`, open the project, choose the **bid Pointer** scheme and **My Mac**, and **Product → Run**. The first run registers the App IDs `agency.bid.pointer` and `agency.bid.pointer.Extension` in BID's team and creates an Apple Development certificate in the login keychain; macOS asks for the keychain's password (normally the Mac's login password) when codesign first uses it, and **Always Allow** stops it asking again. The app opens and says the extension is off. Turn bid Pointer on in Safari's settings and go through the review notes in APPSTORE.md. Remove a copy loaded with "Add Temporary Extension" first.
+**Trying it on a Mac:** sign in to Xcode with an Apple Account in BID's team (section 1), run `pnpm safari`, open the project, choose the **bid Pointer** scheme and **My Mac**, and **Product → Run**. The first run creates an Apple Development certificate in the login keychain if there isn't one yet; macOS asks for the keychain's password (normally the Mac's login password) when codesign first uses it, and **Always Allow** stops it asking again. The app opens and says the extension is off. Turn bid Pointer on in Safari's settings and go through the review notes in APPSTORE.md. Remove a copy loaded with "Add Temporary Extension" first.
+
+A run like this signs with BID's team but doesn't register the bundle IDs with Apple: an app without special capabilities needs no provisioning profile to run on the Mac that built it (on 2026-12-15 the signed build came out with no profile, and none was downloaded). Section 3 registers them.
 
 ### 3. App record (once)
 
-1. App Store Connect → **Apps → + → New App**, with the platform, name, language, bundle ID and SKU from APPSTORE.md. The bundle ID appears in the list once Xcode has registered it (section 2, "Trying it on a Mac").
-2. Fill in **App Information**, **Pricing and Availability** and **App Privacy** from APPSTORE.md. App Privacy's answers show on the App Store once they're published, so check them against PRIVACY.md first.
+1. **Register the bundle IDs.** The New App form only offers registered ones. At [Certificates, Identifiers & Profiles → Identifiers](https://developer.apple.com/account/resources/identifiers/list) → **+** → **App IDs** → **App**: description `bid Pointer`, **Explicit** bundle ID `agency.bid.pointer`, no capabilities → **Continue → Register**. Then the same for `agency.bid.pointer.Extension` (description `bid Pointer Extension`). Needs Admin or App Manager.
+2. App Store Connect → **Apps → + → New App**, with the platform, name, language, bundle ID and SKU from APPSTORE.md.
+3. Fill in **App Information**, **Pricing and Availability** and **App Privacy** from APPSTORE.md. App Privacy's answers show on the App Store once they're published, so check them against PRIVACY.md first.
 
 ### 4. Build and upload (every version)
 
