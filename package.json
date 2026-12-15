@@ -17,6 +17,7 @@
     "sign:firefox": "pnpm dlx web-ext@10 sign --source-dir dist-firefox --channel unlisted --artifacts-dir web-ext-artifacts",
     "release": "pnpm typecheck && pnpm test && node scripts/make-icons.mjs && node build.mjs && node scripts/package.mjs",
     "screenshots": "node store/chrome/src/render.mjs",
+    "safari": "node scripts/make-icons.mjs && node build.mjs && node scripts/safari.mjs",
     "build:client": "node scripts/client-build.mjs",
     "client:key": "node scripts/client-key.mjs",
     "smoke:client": "node scripts/smoke-client.mjs"

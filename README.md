@@ -10,9 +10,9 @@ and all. An **SEO** button beside Pointer checks the page the way Google reads i
 
 ## Install
 
-[INSTALL.md](INSTALL.md): from the Chrome Web Store or addons.mozilla.org once Pointer is published,
-or from a GitHub release; then agree to what Pointer sends, connect ClickUp with your own token, and
-paste your team's setup code.
+[INSTALL.md](INSTALL.md): from the Chrome Web Store, addons.mozilla.org or the Mac App Store once
+Pointer is published, or from a GitHub release; then agree to what Pointer sends, connect ClickUp with
+your own token, and paste your team's setup code.
 
 ## Release and publish (whoever maintains it)
 
@@ -21,8 +21,9 @@ Releases follow webpify's setup (`github.com/bidgrupa/webpify`):
 | Document | What's in it |
 |---|---|
 | [RELEASING.md](RELEASING.md) | Making a release: bump, commit, tag. The [Release workflow](.github/workflows/release.yml) builds, tests, packages and publishes it, and submits it to the stores once they're set up. |
-| [docs/public-release.md](docs/public-release.md) | Putting Pointer in the Chrome Web Store and on addons.mozilla.org the first time, and the reproducible build. |
-| [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md), [FIREFOXADDONS.md](FIREFOXADDONS.md) | Every store field, ready to paste, with the version history and review notes. |
+| [docs/public-release.md](docs/public-release.md) | Putting Pointer in the Chrome Web Store, on addons.mozilla.org and on the Mac App Store the first time, and the reproducible build. |
+| [CHROMEWEBSTORE.md](CHROMEWEBSTORE.md), [FIREFOXADDONS.md](FIREFOXADDONS.md), [APPSTORE.md](APPSTORE.md) | Every store field, ready to paste, with the version history and review notes. |
+| [safari/bid Pointer/](safari/bid%20Pointer/) | The Xcode project of the Mac app that carries Pointer to Safari and the Mac App Store, packing `dist-safari/`. |
 | [PRIVACY.md](PRIVACY.md) | The privacy policy; its GitHub link is the one the stores give. Every build also renders it into `privacy.html`, which Pointer links from its settings. |
 | [store/firefox/approval-notes.txt](store/firefox/approval-notes.txt) | What Mozilla's reviewers get with every version. |
 | [docs/client-review.md](docs/client-review.md) | bid Pointer Review, the build for clients: one extension for every client, set up with an activation key that limits it to the client's site and their ClickUp project (`pnpm build:client`, `pnpm client:key <domain> --list=<list>`). |
@@ -33,6 +34,8 @@ pnpm release    # typecheck, unit tests, build, then release/: the Chrome zip (n
                 # .xpi, the Safari zip and the source zip (git archive of the last commit)
 pnpm screenshots  # after a build: the five store screenshots and the promo tile in store/chrome/,
                   # rendered from the real extension on a made-up hotel's site (store/chrome/src/)
+pnpm safari --build=<n>  # on a Mac, before archiving the Mac app in Xcode: build, check that the
+                         # Xcode project packs all of dist-safari/, set its version and build number
 ```
 
 The Chrome Web Store listing is **Unlisted**, as webpify's is: anyone with the link can install it,
@@ -71,14 +74,11 @@ WEB_EXT_API_KEY=user:… WEB_EXT_API_SECRET=… pnpm sign:firefox
 That writes a signed `.xpi` to `web-ext-artifacts/`. The same version can only be signed once, in
 either channel, so bump the version before signing again.
 
-Safari only installs extensions that come inside a Mac app. Apple builds that app from
-`bid-pointer-safari-<version>.zip`, no Mac or Xcode needed, but it takes an Apple Developer Program
-account: in [App Store Connect](https://appstoreconnect.apple.com/), Apps → **+** → **New App**
-(platform macOS, a bundle ID such as `hr.bid.pointer`), then Users and Access → **Xcode Cloud** →
-**Safari Web Extension Packager** → **Upload**, and invite the team in TestFlight. On a Mac with
-Xcode, `xcrun safari-web-extension-packager dist-safari --app-name "bid Pointer"
---bundle-identifier hr.bid.pointer --macos-only --copy-resources` makes the same app as an Xcode
-project instead. webpify's docs/public-release.md, "Mac App Store", has the whole route.
+Safari only installs extensions that come inside a signed Mac app; until Pointer is on the Mac App
+Store, Safari takes it only as a temporary extension (INSTALL.md). The app is the Xcode project in
+`safari/bid Pointer/` (bundle ID `agency.bid.pointer`, on BID's Apple team), which packs
+`dist-safari/`; TestFlight shares a build with the team before it's public. The whole route is in
+[docs/public-release.md](docs/public-release.md#mac-app-store-safari), "Mac App Store".
 
 ## Setup
 

@@ -1,0 +1,5 @@
+<!-- Pointer's mark (scripts/make-icons.mjs): an orange dot with a white centre, on the 1024 pt Icon Composer canvas. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <circle cx="512" cy="512" r="307" fill="#ff5a1f" />
+  <circle cx="512" cy="512" r="123" fill="#ffffff" />
+</svg>

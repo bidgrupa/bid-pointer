@@ -13,4 +13,6 @@ dist-safari/
 dist-client/
 dist-client-firefox/
 dist-client-safari/
+xcuserdata/
+.DS_Store
 release/
