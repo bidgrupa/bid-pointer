@@ -6,8 +6,8 @@
 > [docs/client-review.md](docs/client-review.md#mac-app-store). The bundle IDs are registered, and the app is
 > created with its App Information, Pricing and Availability and App Privacy filled in as below (2026-12-15).
 > App Privacy is published, the version is 1.0.0, and build 1 is uploaded, tested in TestFlight's internal group
-> "bid team" and selected on the version page. The version page has its texts, URLs, copyright and manual release;
-> its screenshots and App Review Information are still to do. Not submitted yet.
+> "bid team" and selected on the version page. The version page has its screenshots, texts, URLs, copyright and
+> manual release; its App Review Information is still to do. Not submitted yet.
 
 bid Pointer Review, the build for clients ([docs/client-review.md](docs/client-review.md)), is the
 Pointer on the Mac App Store; the regular Pointer isn't. Safari only installs extensions that come
@@ -66,10 +66,10 @@ Leave everything else unticked: no contact info, location, financial, health, co
 
 | Screenshot | Status | File |
 |---|---|---|
-| 1. Click what's wrong. Say why. | ⬜ To upload | `store/safari/screenshot-1-note.png` |
-| 2. Straight to bid's task list | ⬜ To upload | `store/safari/screenshot-2-sent.png` |
-| 3. Set up with one code | ⬜ To upload | `store/safari/screenshot-3-setup-code.png` |
-| 4. Clear notes, without trying | ⬜ To upload | `store/safari/screenshot-4-rewrite.png` |
+| 1. Click what's wrong. Say why. | ✅ Uploaded 2026-12-15 | `store/safari/screenshot-1-note.png` |
+| 2. Straight to bid's task list | ✅ Uploaded 2026-12-15 | `store/safari/screenshot-2-sent.png` |
+| 3. Set up with one code | ✅ Uploaded 2026-12-15 | `store/safari/screenshot-3-setup-code.png` |
+| 4. Clear notes, without trying | ✅ Uploaded 2026-12-15 | `store/safari/screenshot-4-rewrite.png` |
 
 2560×1600, rendered by `pnpm screenshots:safari` (`store/safari/src/`) after `pnpm build:client`: the real client build, connected as a client's would be, on the made-up hotel's site, in a drawn Safari window. Chrome (or Chrome for Testing, with `CHROME` set to it) only takes the pictures. They show Safari's toolbar, not Chrome's: Apple reads another browser's interface in a Mac app's screenshots as the wrong product. Render them again after a change to what they show.
 

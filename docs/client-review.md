@@ -201,7 +201,7 @@ All three were done on 2026-12-15 (the app's Apple ID is `6847588201`); App Priv
 
 ### 6. First submission (by hand)
 
-For 1.0.0, steps 1 (except the screenshots), 2 and 4 were done on 2026-12-15.
+For 1.0.0, steps 1, 2 and 4 were done on 2026-12-15. Screenshots can't be uploaded from Claude's in-app browser, which has no file upload: drag them from `store/safari/` onto the version page.
 
 1. App Store Connect → bid Pointer Review → the macOS version: screenshots, promotional text, description, keywords, URLs and copyright from APPSTORE.md.
 2. **Build:** select the build tested in TestFlight.
