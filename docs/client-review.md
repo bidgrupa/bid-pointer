@@ -196,7 +196,7 @@ All three were done on 2026-12-15 (the app's Apple ID is `6847588201`); App Priv
 ### 5. TestFlight (every version)
 
 1. App Store Connect → bid Pointer Review → **TestFlight**. The processed build is listed under macOS.
-2. **Internal testing:** add BID colleagues who are App Store Connect users (up to 100) to an internal group. They install the TestFlight app from the Mac App Store and get the build right away, without a review. A client can try a build early in an external group, which needs a Beta App Review first.
+2. **Internal testing:** add BID colleagues who are App Store Connect users (up to 100) to the internal group **bid team** (made on 2026-12-15 with automatic distribution, so every uploaded build reaches it; that can't be changed later). They install the TestFlight app from the Mac App Store and get the build right away, without a review. A client can try a build early in an external group, which needs a Beta App Review first.
 3. Install it, turn it on in Safari's settings, and go through APPSTORE.md's review notes with the reviewers' setup code. Then the things reviewers won't try: a real client's code on their staging site, a screen recording, and Change setup code. TestFlight builds expire after 90 days.
 
 ### 6. First submission (by hand)
