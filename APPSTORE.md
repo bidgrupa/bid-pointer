@@ -5,7 +5,7 @@
 > Everything App Store Connect asks for, ready to paste, page by page. The steps around it are in
 > [docs/client-review.md](docs/client-review.md#mac-app-store). The bundle IDs are registered, and the app is
 > created with its App Information, Pricing and Availability and App Privacy filled in as below (2026-12-15).
-> App Privacy is published. Not submitted yet.
+> App Privacy is published, the version is 1.0.0, and build 1 is uploaded. Not submitted yet.
 
 bid Pointer Review, the build for clients ([docs/client-review.md](docs/client-review.md)), is the
 Pointer on the Mac App Store; the regular Pointer isn't. Safari only installs extensions that come
@@ -147,7 +147,7 @@ bid Pointer Review is a Safari extension made by BID grupa, a web agency, for it
 
 | Version | Build | Date | Changes | Status |
 |---|---|---|---|---|
-| 1.0.0 | 1 | | First Mac App Store version. | ⬜ Not submitted |
+| 1.0.0 | 1 | 2026-12-15 | First Mac App Store version. | Uploaded; not submitted |
 
 ## Review notes
 

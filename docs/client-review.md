@@ -182,6 +182,17 @@ All three were done on 2026-12-15 (the app's Apple ID is `6847588201`); App Priv
 2. Open `safari/bid Pointer Review/bid Pointer Review.xcodeproj` in Xcode. Destination **Any Mac**, then **Product → Archive**. The Organizer window opens with the archive.
 3. **Distribute App → App Store Connect → Distribute.** Xcode signs the app with the team's cloud-managed Apple Distribution and Mac Installer Distribution certificates, checks it and uploads it. App Store Connect emails when the build has been processed, usually within half an hour.
 
+   The same from the command line, as build 1 was uploaded (Xcode must be signed in to an Admin's Apple Account):
+   ```bash
+   P="safari/bid Pointer Review/bid Pointer Review.xcodeproj"
+   A="$HOME/Library/Developer/Xcode/Archives/$(date +%F)/bid Pointer Review $(date '+%d.%m.%Y, %H.%M').xcarchive"
+   xcodebuild -project "$P" -scheme "bid Pointer Review" -configuration Release \
+     -destination 'generic/platform=macOS' -archivePath "$A" -allowProvisioningUpdates archive
+   xcodebuild -exportArchive -archivePath "$A" -exportOptionsPlist ExportOptions.plist \
+     -exportPath /tmp/bid-pointer-review-export -allowProvisioningUpdates
+   ```
+   with an `ExportOptions.plist` holding `method` = `app-store-connect`, `destination` = `upload`, `teamID` = `QQ429R7PTV`, `signingStyle` = `automatic` and `manageAppVersionAndBuildNumber` = NO, so the Build `pnpm safari` set is the one uploaded. The archive lands where Xcode's Organizer lists it.
+
 ### 5. TestFlight (every version)
 
 1. App Store Connect → bid Pointer Review → **TestFlight**. The processed build is listed under macOS.
