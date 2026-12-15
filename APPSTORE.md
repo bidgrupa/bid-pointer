@@ -1,28 +1,30 @@
-# Mac App Store listing: bid Pointer
+# Mac App Store listing: bid Pointer Review
 
 > Last updated: 2026-12-15
 >
 > Everything App Store Connect asks for, ready to paste, page by page. The steps around it are in
-> [docs/public-release.md](docs/public-release.md#mac-app-store-safari). Not submitted yet.
+> [docs/client-review.md](docs/client-review.md#mac-app-store). Not submitted yet.
 
-Safari only installs extensions that come inside a Mac app, so Pointer goes on the Mac App Store as a
-small app, **bid Pointer**, whose window tells people to turn the extension on in Safari's settings.
-The Xcode project is [safari/bid Pointer/](safari/bid%20Pointer/).
+bid Pointer Review, the build for clients ([docs/client-review.md](docs/client-review.md)), is the
+Pointer on the Mac App Store; the regular Pointer isn't. Safari only installs extensions that come
+inside a Mac app, so it goes there as a small app, **bid Pointer Review**, whose window tells people to
+turn the extension on in Safari's settings. The Xcode project is
+[safari/bid Pointer Review/](safari/bid%20Pointer%20Review/).
 
 ## New app (Apps → + → New App)
 
 - **Platforms:** macOS
-- **Name:** bid Pointer. Shown on the App Store, at most 30 characters, and unique on the store: App Store Connect says so when the name is taken.
+- **Name:** bid Pointer Review. Shown on the App Store, at most 30 characters, and unique on the store: App Store Connect says so when the name is taken.
 - **Primary language:** English (U.K.), as webpify's, matching the British spelling of BID's docs.
-- **Bundle ID:** `agency.bid.pointer`. The extension inside it is `agency.bid.pointer.Extension`. Register both first: the list only offers registered IDs (docs/public-release.md, "App record"). Both are permanent: Safari keeps Pointer's settings under the extension's ID.
-- **SKU:** `bid-pointer`. Never shown to users.
+- **Bundle ID:** `agency.bid.pointer-review`. The extension inside it is `agency.bid.pointer-review.Extension`. Register both first: the list only offers registered IDs (docs/client-review.md, "App record"). Both are permanent: Safari keeps the client's setup code under the extension's ID.
+- **SKU:** `bid-pointer-review`. Never shown to users.
 - **User access:** Full Access.
 
 ## App Information
 
-- **Subtitle:** Website feedback into tasks (27 characters; the limit is 30). No ClickUp in the subtitle or keywords: Apple reads other companies' names there as keyword stuffing (guideline 2.3.7). The description may name them, because Pointer works with them.
-- **Category:** Productivity, as `LSApplicationCategoryType` in the Xcode project. Secondary: Developer Tools.
-- **Content rights:** No, it does not contain, show, or access third-party content. (Pointer reads the pages the user points at, but shows no third-party content of its own.)
+- **Subtitle:** Send website feedback to bid (28 characters; the limit is 30).
+- **Category:** Productivity, as `LSApplicationCategoryType` in the Xcode project. Secondary: Business.
+- **Content rights:** No, it does not contain, show, or access third-party content. (Pointer reads the client's own website when they point at it, but shows no third-party content of its own.)
 - **Age rating:** answer every question with None or No. The rating comes out 4+.
 - **Digital Services Act:** trader, set once for the whole account. It was done for webpify (its docs/public-release.md, "Prepare"); check it's complete under **Business → Agreements → Compliance**.
 
@@ -30,125 +32,107 @@ The Xcode project is [safari/bid Pointer/](safari/bid%20Pointer/).
 
 - **Price:** Free.
 - **Availability:** all countries and regions.
-- **Distribution:** Public until Apple approves the unlisted request below, then Unlisted App. Unlisted, like the Chrome Web Store listing: only people with the link find it, and the App Store installs updates.
+- **Distribution:** Public until Apple approves the unlisted request below, then Unlisted App. Clients get the link from bid with their setup code; without a code the extension does nothing, so it shouldn't turn up in search. Like its Chrome Web Store item.
 
 ## App Privacy
 
-- **Privacy Policy URL:** `https://github.com/bidgrupa/bid-pointer/blob/main/PRIVACY.md`. Check that the link opens in a private window before submitting.
-- **Data collection:** "Yes, we collect data from this app." For Apple, collecting means sending data off the device where it's kept longer than it takes to answer the request. BID never receives anything, but Pointer sends what the user chooses to their ClickUp workspace, which keeps it, and to Z.ai if they add a key. That matches what Pointer declares on the Chrome Web Store and addons.mozilla.org. Answering "No" would be the label App Review can find wrong.
+- **Privacy Policy URL:** `https://github.com/bidgrupa/bid-pointer/blob/main/PRIVACY-REVIEW.md`, the client build's own policy (also its `privacy.html`). Check that the link opens in a private window before submitting.
+- **Data collection:** "Yes, we collect data from this app." The client's notes go to bid's ClickUp, where bid keeps them with the project's tasks, and to Z.ai when the setup code turns rewriting on.
 
-Tick these data types. For **every one** of them the answers are the same: used for **App Functionality** only; **linked to the user's identity**: Yes (the task is created in their own ClickUp account, under their name); **used for tracking**: No.
+Tick these data types. For **every one** of them the answers are the same: used for **App Functionality** only; **linked to the user's identity**: No (a task names the client's website, "the client (example.com)", never the person, and the setup code belongs to the client, not to someone); **used for tracking**: No.
 
 | Apple's data type | What Pointer sends |
 |---|---|
-| Contact Info › Name | Names in the emails sent with Send to ClickUp; a HubSpot ticket's owner and contact |
-| Contact Info › Email Address | The senders' addresses in those emails; the HubSpot contact's |
-| User Content › Emails or Text Messages | The emails sent with Send to ClickUp: their text, images and files |
 | User Content › Photos or Videos | The screenshot with the spot marked, or the screen recording |
-| User Content › Other User Content | The note's text, the clicked element's text, the SEO findings and the page's tags and texts they're about, a HubSpot ticket's name and priority |
-| Browsing History | The address and title of the page a note or SEO check is about |
+| User Content › Other User Content | The note's text; the text of the element clicked and where it sits on the page |
+| Browsing History | The address and title of the page the note is about (only on the client's own website) |
 | Other Data | The browser and window size in the task's footer |
 
-Leave everything else unticked: no location, financial, health, contacts list, search history, identifiers, purchases, usage data, diagnostics or sensitive info. The ClickUp token and Z.ai key go only to their own services, to sign in, and Apple has no type for credentials.
+Leave everything else unticked: no contact info, location, financial, health, contacts list, emails, search history, identifiers, purchases, usage data, diagnostics or sensitive info. The ClickUp token and Z.ai key in the setup code are bid's, not the user's.
 
 ## Version page (macOS App → the version number)
 
-**Screenshots** (1 to 10, at 16:10: 1280×800, 1440×900, 2560×1600 or 2880×1800). Upload them in this order:
+**Screenshots** (1 to 10, at 16:10: 1280×800, 1440×900, 2560×1600 or 2880×1800), in this order:
 
 | Screenshot | Status | File |
 |---|---|---|
-| 1 | ✅ Usable | `store/chrome/screenshot-1-note.png` |
-| 2 | ✅ Usable | `store/chrome/screenshot-2-page-task.png` |
-| 3 | ✅ Usable | `store/chrome/screenshot-3-review.png` |
-| 4 | ✅ Usable | `store/chrome/screenshot-4-seo.png` |
-| 5 | ✅ Usable | `store/chrome/screenshot-5-settings.png` |
+| 1–5 | ⬜ To export | bid's Figma, bid - Lattice, page "graphic", section "Chrome Web Store: bid Pointer Review" (docs/client-review.md, "Chrome Web Store") |
 
-The Chrome Web Store screenshots are 1280×800 and show a generic browser window with macOS's window buttons, so they work here too, as they did for webpify. Their toolbar has a puzzle-piece extensions button, which Safari doesn't have; a render with Safari's toolbar would look more at home (optional, `store/chrome/src/frame.html`).
+They're the Review build's Chrome Web Store screenshots, of the real extension on the made-up hotel site. Export them at 1280×800 (or 2560×1600), the 16:10 sizes both stores take. Check them for Chrome's interface first: Apple reads a Chrome toolbar (its puzzle-piece extensions button) in a Mac app's screenshots as showing the wrong product. If one shows it, swap it for a plain or Safari-style toolbar in Figma.
 
-**Promotional text** (can be changed without a new version; 147 characters, the limit is 170)
+**Promotional text** (can be changed without a new version; 125 characters, the limit is 170)
 
 ```
-Click what's wrong on a website and say why. Pointer turns it into a ClickUp task with a marked-up screenshot, the page's address and your browser.
+Point at anything on your website and say what's wrong. bid's team gets it as a task with a marked-up screenshot of the page.
 ```
 
-**Description** (2,284 characters; the limit is 4,000)
+**Description** (1,427 characters; the limit is 4,000)
 
 ```
-Pointer turns website feedback into ClickUp tasks. It's a Safari extension: this app installs it, and you turn it on in Safari's settings.
+bid Pointer Review is how bid's clients send feedback on their website while bid works on it. It's a Safari extension: this app installs it, and you turn it on in Safari's settings.
 
-Click Pointer on a page, click the thing that's wrong, and type what's wrong. Pointer creates a task in your ClickUp workspace with your note, a screenshot with the spot marked, the page's address, and your browser and window size, assigned to whoever you pick.
+On your website, click Pointer, click the thing that's wrong, and type what's wrong. bid's team gets it as a task with your note, a screenshot with the spot marked, the page's address, and your browser and window size. For a glitch a screenshot can't show, record the screen instead.
 
-Made by bid, a web agency, for reviewing staging and live sites with clients and developers. It also does:
-
-• Several notes, one task: collect notes on a page as numbered pins, then publish them together.
-• Screen recordings, for the glitches a screenshot can't show.
-• Comment Mode: a note about something that already has an open task goes on that task as a comment.
-• SEO check: see the page the way Google reads it (whether it can be indexed, its title and description in a Google preview, languages, headings, image alt texts and share previews) and send what needs fixing as one task.
-• Send to ClickUp in Gmail and HubSpot: turn a client's email into tasks, with its images and files attached.
-• Optional AI rewriting: add your own Z.ai API key, and notes become a short title with clear bullets, and client emails are split into tasks.
-• Setup codes: share your team's setup as one line of text. Everyone still connects ClickUp with their own token.
+It works with a setup code from bid, made for your website. The code decides where Pointer runs (your website and its subdomains, nowhere else) and which of bid's projects your notes go to. Without a code, Pointer does nothing.
 
 How to start:
-1. Open the bid Pointer app once and click "Quit and Open Safari Settings…". In Safari's Extensions settings, tick bid Pointer.
-2. Pointer's settings page opens. Agree to what Pointer sends, and connect ClickUp with your personal API token.
-3. Let Pointer use the sites you review: in Safari's Extensions settings, select bid Pointer, click Edit Websites, and allow it. Pointer shows up by itself on the sites you list in its settings and on localhost; anywhere else, click its button in Safari's toolbar.
+1. Open the bid Pointer Review app once and click "Quit and Open Safari Settings…". In Safari's Extensions settings, tick bid Pointer Review.
+2. Its settings page opens. Paste the setup code bid sent you and press Connect.
+3. Open your website and allow bid Pointer Review there when Safari asks. Pointer appears in the bottom-right corner of the page.
 
-You need a ClickUp account: Pointer works with your personal API token. A Z.ai key is optional.
+Privacy: Pointer runs only on your website, and sends a note only when you send it: to bid's task list for your project, and, if your setup code turns rewriting on, the note's text to Z.ai, to tidy it into a short title and a few points. Tasks don't name you. No analytics, no tracking.
 
-Privacy: Pointer has no server. It sends only what you choose to send, only to your own ClickUp workspace, and to Z.ai if you add a key, and only after you've agreed to it in Pointer's settings. No analytics, no tracking, nothing for bid.
-
-Source code and support: https://github.com/bidgrupa/bid-pointer
+Made by bid, a web agency. Questions: https://bid.agency/kontaktirajte-nas
 ```
 
-**Keywords** (99 characters; the limit is 100)
+**Keywords** (91 characters; the limit is 100). No other companies' names: Apple reads them there as keyword stuffing (guideline 2.3.7).
 
 ```
-feedback,bug,report,task,screenshot,annotate,markup,website,review,qa,staging,seo,agency,client,pin
+feedback,website,review,bug,report,screenshot,annotate,markup,agency,client,staging,qa,note
 ```
 
-- **Support URL:** `https://github.com/bidgrupa/bid-pointer/issues`
-- **Marketing URL:** `https://github.com/bidgrupa/bid-pointer`
+- **Support URL:** `https://bid.agency/kontaktirajte-nas`, as on the Chrome Web Store.
+- **Marketing URL:** `https://bid.agency`
 - **Copyright:** `2026 B.I.D. Grupa d.o.o.`, as webpify's. Also the app's `NSHumanReadableCopyright` in the Xcode project.
-- **What's New in This Version** (from the second version on): the release commit's message body, as for addons.mozilla.org.
+- **What's New in This Version** (from the second version on): what changed for clients, in a sentence or two.
 
 ## App Review Information
 
-- **Sign-in required:** Yes. **User name** and **Password**: the review test account's ClickUp login, the same one the other stores get ([docs/public-release.md](docs/public-release.md#before-the-first-store-submission)). Don't commit it.
+- **Sign-in required:** No. The extension needs a setup code, not an account; the notes give one.
 - **Contact:** first and last name, phone and email of whoever answers Apple's questions, as for webpify. Only the reviewers see them.
-- **Notes** (paste as plain text, with the token filled in):
+- **Notes** (paste as plain text, with the setup code and the test account filled in):
 
 ```
-bid Pointer is a Safari extension; this app installs it. It works with the user's own ClickUp account. The sign-in above is a ClickUp test account made for review, with nothing real in it. Its API token, to paste into Pointer: ⬜ pk_…
+bid Pointer Review is a Safari extension; this app installs it. bid, a web agency, gives it to its clients to send feedback on the websites bid builds for them. It works only with a setup code from bid, which limits it to the client's website and sends the client's notes to their project in bid's ClickUp. The code below is for our demo site, and sends to a test project with nothing real in it.
 
-1. Open the bid Pointer app and click "Quit and Open Safari Settings…". In Safari's Extensions settings, tick bid Pointer. Pointer's settings page opens in Safari (if it doesn't, click Settings next to bid Pointer in Safari's Extensions settings).
-2. Read what Pointer sends and where, and click "I agree".
-3. Paste the token above into step 3. Pointer connects and picks the test workspace's only space, "Review", by itself.
-4. Under "Setup code", paste this code and press "Use these settings". It adds the demo site to Pointer's sites (the code holds no token or key):
-   PTR1.eJyrVipTsjLUUSpXsopWSspMSS8qLUjUS88syShN0svMV4rVUcpXsiopKk2tBQAmiA4Z
-5. In Safari, open the demo site https://bidgrupa.github.io/bid-pointer/ (a made-up hotel). Click the bid Pointer button in Safari's toolbar and allow it on this website when Safari asks. Pointer appears in the bottom-right corner.
-6. Click "Pointer", then click something on the page, e.g. the "Book a stay" button. The note names the page's section (SiteHeader). Choose the project "Hotel Pointer", type a note and press Return. A task with a marked-up screenshot appears in the test workspace (sign in at https://app.clickup.com with the account above to see it).
-7. The "SEO" button next to Pointer checks the page; tick a finding and press Send.
-8. Optional: in the settings, "Enable Page Specific Task" collects several notes on a page as numbered pins, published together as one task.
+Setup code: ⬜ PTRK1.…
 
-Website access: the extension asks for access to all websites because the sites people review (their own staging sites and their clients' sites) can be on any domain. Safari still asks the user before the extension can use each site, and the user can limit it in Safari's settings. On a site that isn't in Pointer's list, only a small script runs: it compares the address with the list and stops, and nothing leaves the Mac.
+1. Open the bid Pointer Review app and click "Quit and Open Safari Settings…". In Safari's Extensions settings, tick bid Pointer Review. Its settings page opens in Safari (if it doesn't, click Settings next to bid Pointer Review in Safari's Extensions settings).
+2. Paste the setup code and press Connect. The page lists what Pointer sends and where; connecting is the user's agreement to it. It then says "Connected to Hotel Pointer".
+3. In Safari, open the demo site https://bidgrupa.github.io/bid-pointer/ (a made-up hotel). Click the bid Pointer Review button in Safari's toolbar and allow it on this website when Safari asks. Pointer appears in the bottom-right corner.
+4. Click "Pointer", then click something on the page, e.g. the "Book a stay" button. Type a note and press Return. Pointer confirms that the task was sent.
+5. Optional: "Record screen" under the note records the Safari window instead of taking a screenshot.
+6. Optional: in the settings, "Test rewrite" shows Z.ai turning a made-up sample note into a short title and a few points.
 
-Data and AI: Pointer has no server and makes no requests to BID. It sends only what the user chooses to send, to the user's own ClickUp workspace, and only after the user agrees on Pointer's settings page, which lists what goes where. Rewriting notes with AI is optional and off by default: it needs the user's own Z.ai API key, the settings page says what is sent to Z.ai before the user adds one, and Pointer works fully without it.
+To see the tasks your notes created, sign in at https://app.clickup.com with this test account (the extension itself doesn't need it): ⬜ login / ⬜ password. They're in the list "Hotel Pointer".
 
-Source code: https://github.com/bidgrupa/bid-pointer
+Website access: the extension asks for access to all websites because each client's website can be on any domain, and it's only known from the client's setup code. Safari still asks the user before the extension can use each site, and the user can limit it in Safari's settings. On any other site, only a small script runs: it compares the address with the one in the setup code and stops, and nothing leaves the Mac.
 
-bid Pointer is intended for unlisted distribution: it is used by BID grupa's employees and clients, and we will request unlisted distribution after submitting.
+Data and AI: the extension has no server of its own. It sends a note only when the user sends it, to bid's ClickUp, and only after the user has connected on the settings page, which lists what goes where. If the setup code turns rewriting on, the note's text (never screenshots or recordings) also goes to Z.ai to tidy it; the settings page says so before the user connects, and shows whether it's on.
+
+bid Pointer Review is intended for unlisted distribution: only bid's clients can use it, with a setup code from bid, and we will request unlisted distribution after submitting.
 ```
 
 ## Build
 
-- **Export compliance:** the Xcode project sets `ITSAppUsesNonExemptEncryption` to NO, so App Store Connect doesn't ask. If it does ask for a build: "None of the algorithms mentioned above". Pointer's only encryption is HTTPS, done by Safari.
+- **Export compliance:** the Xcode project sets `ITSAppUsesNonExemptEncryption` to NO, so App Store Connect doesn't ask. If it does ask for a build: "None of the algorithms mentioned above". Its only encryption is HTTPS, done by Safari, and the setup code's AES-GCM, done with Safari's Web Crypto: both are the operating system's, which is exempt.
 
 ## Unlisted app request
 
 File it right after submitting a version for review, at <https://developer.apple.com/contact/request/unlisted-app/>. For the description of the app and its audience:
 
 ```
-bid Pointer is a Safari extension made by BID grupa, a web agency, for its employees and the clients whose websites BID builds. They use it to report problems on those websites while reviewing them: each report becomes a task in their own ClickUp workspace. It isn't meant for the general public, so we'd like it to be available by direct link only. It is distributed the same way, unlisted, on the Chrome Web Store, as is BID's other Safari extension, webpify.
+bid Pointer Review is a Safari extension made by BID grupa, a web agency, for its clients. While BID builds or updates a client's website, the client's team uses it to report problems on that website: each report becomes a task in the client's project at BID. It works only with a setup code that BID gives each client, limited to that client's website, so it's of no use to the general public. We'd like it to be available by direct link only, which BID sends to each client with their setup code. It is distributed the same way, unlisted, on the Chrome Web Store.
 ```
 
 ## Version history
@@ -160,14 +144,14 @@ bid Pointer is a Safari extension made by BID grupa, a web agency, for its emplo
 ## Review notes
 
 ### Known limitations
-- Tasks need a ClickUp account and a personal API token; there's no ClickUp sign-in (OAuth) yet.
-- Pointer starts by itself only on localhost and the sites in its settings, and only where Safari lets it; anywhere else, from the toolbar.
+- It does nothing without a setup code from bid, and works only on the website in the code.
 - Safari has no page for changing an extension's shortcut, so Option+Shift+P stays as it is.
-- Tested so far: the Xcode project builds and archives in Xcode 27.2 (signed to run locally, not with BID's team), with both bundle IDs, the version, the category and the icon as listed here. Not yet run from the app in Safari, signed with BID's team or uploaded.
+- Tested so far: the Xcode project builds and archives in Xcode 27.2, and a development build signs with BID's team, with both bundle IDs, the version, the category and the icon as listed here. Not yet tried in Safari from the app, or uploaded.
 
 ### Risks in review
-- **Guideline 4.4.2** asks Safari extensions not to claim access to more websites than they need. Pointer asks for all sites (the review notes say why, and Safari asks per site anyway). If Apple rejects it for this, the way out is webpify's: make the site access optional and ask for each site when the user adds it to Pointer's list. That's a change to the extension, not to this listing.
-- **Guideline 5.1.2(i)** wants personal data sent to a third-party AI disclosed and agreed to first. Pointer's consent screen and settings say what goes to Z.ai before a key is added; the review notes point at it.
+- **Guideline 4.4.2** asks Safari extensions not to claim access to more websites than they need. Pointer asks for all sites, because each client's site is only known from their code (the review notes say so, and Safari asks per site anyway). If Apple rejects it for this, the way out is to make site access optional and ask for the one site when the client connects. That's a change to the extension, not to this listing.
+- **Guideline 5.1.2(i)** wants personal data sent to a third-party AI disclosed and agreed to first. The settings page lists what goes to Z.ai before the client connects, and connecting is the agreement; the review notes point at it.
+- **An app for one company's clients.** Apple may ask why this isn't a Custom App through Apple Business Manager. The answer: bid's clients are many small companies, most without Apple Business Manager, and unlisted distribution is meant for apps like this, for specific organisations.
 
 ### Rejection history
 None yet.

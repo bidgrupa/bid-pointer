@@ -59,11 +59,6 @@ jobs:
       - name: Build and package
         run: pnpm package
 
-      # The Mac app's Xcode project names every file of dist-safari/ it packs, so a new file in the
-      # build would be missing from the Safari app (docs/public-release.md, "Mac App Store").
-      - name: Check the Safari app project
-        run: node scripts/safari.mjs --check
-
       - uses: actions/upload-artifact@v7
         with:
           name: packages

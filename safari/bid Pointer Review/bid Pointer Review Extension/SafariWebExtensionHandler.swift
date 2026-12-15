@@ -1,6 +1,6 @@
 //
 //  SafariWebExtensionHandler.swift
-//  bid Pointer Extension
+//  bid Pointer Review Extension
 //
 //  Created by Borna Gadanec on 15.12.2026..
 //

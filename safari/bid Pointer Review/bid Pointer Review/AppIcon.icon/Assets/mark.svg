@@ -1,0 +1,13 @@
+<!-- bid Pointer Review's pin (reviewIcon in scripts/make-icons.mjs) on the 1024 pt Icon Composer canvas:
+     a round body with its bottom-left quarter squared off, in the gold gradient, and a white dot. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="234.67" y1="789.33" x2="789.33" y2="234.67">
+      <stop offset="0" stop-color="#b27050" />
+      <stop offset="0.5" stop-color="#ffa173" />
+      <stop offset="1" stop-color="#ffba90" />
+    </linearGradient>
+  </defs>
+  <path d="M234.67 512V789.33H512A277.33 277.33 0 1 0 234.67 512Z" fill="url(#gold)" />
+  <circle cx="512" cy="512" r="113.07" fill="#fdfcfc" />
+</svg>

@@ -1,6 +1,6 @@
 //
 //  AppDelegate.swift
-//  bid Pointer
+//  bid Pointer Review
 //
 //  Created by Borna Gadanec on 15.12.2026..
 //

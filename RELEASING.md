@@ -13,12 +13,12 @@ Putting Pointer in the stores the first time is described in [docs/public-releas
 |---|---|
 | `bid-pointer-chrome-<v>.zip` | The Chrome Web Store and Edge Add-ons. Also Chrome and Edge without a store: unzip and "Load unpacked". |
 | `bid-pointer-firefox-<v>-unsigned.xpi` | addons.mozilla.org, which signs it. Without a store, Firefox and Zen only take it as a temporary add-on. |
-| `bid-pointer-safari-<v>.zip` | Safari's "Add Temporary Extension…" for a day. The Mac App Store's app is built on a Mac from `dist-safari/` instead ([docs/public-release.md](docs/public-release.md#mac-app-store-safari)). |
+| `bid-pointer-safari-<v>.zip` | Safari's "Add Temporary Extension…" for a day. (bid Pointer Review is the Pointer on the Mac App Store: [docs/client-review.md](docs/client-review.md#mac-app-store).) |
 | `bid-pointer-source-<v>.zip` | The source at the tag. Mozilla's reviewers rebuild the Firefox add-on from it. |
 
 ## Making a release
 
-1. **Bump the version.** Use the same number in `manifest.json` and `package.json`, e.g. `1.0.1`. The stores take each version number once, and only higher ones. If this version goes to the Mac App Store too, also run `pnpm safari --build=<the next build number>`, which puts the version and build into the Xcode project, so the release commit carries them ([docs/public-release.md](docs/public-release.md#4-build-and-upload-every-version)).
+1. **Bump the version.** Use the same number in `manifest.json` and `package.json`, e.g. `1.0.1`. The stores take each version number once, and only higher ones.
 2. **Commit, tag and push.** Give the commit a short message body saying what changed, written for users: addons.mozilla.org shows it as the version's release notes.
    ```bash
    git commit -a -m "Release 1.0.1" -m "Setup codes keep the Z.ai key out unless you ask for it."
@@ -30,12 +30,10 @@ Putting Pointer in the stores the first time is described in [docs/public-releas
    - checks that the tag, `manifest.json` and `package.json` agree
    - typechecks and runs the unit tests
    - builds every browser and packages the four files above
-   - checks that the Mac app's Xcode project packs every file of the Safari build
    - submits the Firefox package to addons.mozilla.org, once that is set up (below)
    - creates the GitHub release with notes saying which file is for what
    - submits the Chrome package to the Chrome Web Store, once that is set up (docs/public-release.md)
-4. **Mac App Store,** if this version goes there: build, upload and submit it on a Mac ([docs/public-release.md](docs/public-release.md#7-updates-on-every-release)). Nothing submits it for you.
-5. **Tell the team.** People who installed Pointer from a store get the update by themselves once the store approves it; everyone else follows "Updating" in INSTALL.md.
+4. **Tell the team.** People who installed Pointer from a store get the update by themselves once the store approves it; everyone else follows "Updating" in INSTALL.md.
 
 **Trying a build without releasing:** on the **Actions** tab, open **Release**, click **Run workflow**, and download the packages from the run's **Artifacts**. Nothing is published, submitted or signed.
 

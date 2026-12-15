@@ -1,6 +1,6 @@
 //
 //  ViewController.swift
-//  bid Pointer
+//  bid Pointer Review
 //
 //  Created by Borna Gadanec on 15.12.2026..
 //
@@ -9,7 +9,7 @@ import Cocoa
 import SafariServices
 import WebKit
 
-let extensionBundleIdentifier = "agency.bid.pointer.Extension"
+let extensionBundleIdentifier = "agency.bid.pointer-review.Extension"
 
 class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHandler {
 

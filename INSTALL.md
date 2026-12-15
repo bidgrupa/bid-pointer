@@ -13,10 +13,6 @@ setup code.
 - **Firefox or Zen:** open Pointer's page on addons.mozilla.org (⬜ link once it's published) and click
   **Add to Firefox**. Firefox lists what Pointer sends where and asks for your OK. You can leave
   "technical and interaction data" unticked; it only adds your browser and window size to tasks.
-- **Safari (Mac):** open bid Pointer on the Mac App Store (⬜ link once it's published) and click
-  **Get**. Open the bid Pointer app once and click **Quit and Open Safari Settings…**, then tick bid
-  Pointer. Select it → **Edit Websites…** → set "When visiting other websites" to **Allow**, or allow
-  it site by site when Safari asks.
 
 The stores update Pointer by themselves.
 

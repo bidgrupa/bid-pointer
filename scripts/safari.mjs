@@ -1,22 +1,24 @@
-// Keeps the Mac app's Xcode project (safari/bid Pointer/) in step with dist-safari/, which it packs.
-// `pnpm safari` builds and then runs this; Xcode's Product › Archive comes after (docs/public-release.md,
-// "Mac App Store").
+// Keeps the Mac app's Xcode project (safari/bid Pointer Review/) in step with dist-client-safari/,
+// which it packs: bid Pointer Review, the client build, is the Pointer on the Mac App Store.
+// `pnpm safari` builds and then runs this; Xcode's Product › Archive comes after
+// (docs/client-review.md, "Mac App Store").
 //
 //   node scripts/safari.mjs             check, and set the app's Version to manifest.json's
 //   node scripts/safari.mjs --build=7   the same, and set the Build number (one more for every upload)
-//   node scripts/safari.mjs --check     check only, change nothing (the release workflow runs this)
+//   node scripts/safari.mjs --check     check only, change nothing (the client release workflow runs this)
 //
-// The project names each top-level file of dist-safari/ on its own (folders such as icons/ go in
+// The project names each top-level file of dist-client-safari/ on its own (folders such as icons/ go in
 // whole), so a new file in the build would be left out of the app without a word. This refuses that,
 // a build older than the sources, and the bundle IDs Apple's packager makes when it is run again.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { CLIENT_DIRS } from './client.mjs';
 import { buildId } from './source-hash.mjs';
 
-const PROJECT = 'safari/bid Pointer/bid Pointer.xcodeproj/project.xcproj';
-const DIST = 'dist-safari';
-// Never change these: Safari keeps Pointer's settings under the extension's ID, and the App Store
-// knows the app by its own.
-const BUNDLE_IDS = ['agency.bid.pointer', 'agency.bid.pointer.Extension'];
+const PROJECT = 'safari/bid Pointer Review/bid Pointer Review.xcodeproj/project.xcproj';
+const DIST = CLIENT_DIRS.safari;
+// Never change these: Safari keeps Pointer's settings (the client's setup code) under the
+// extension's ID, and the App Store knows the app by its own.
+const BUNDLE_IDS = ['agency.bid.pointer-review', 'agency.bid.pointer-review.Extension'];
 
 const args = process.argv.slice(2);
 const checkOnly = args.includes('--check');
@@ -31,24 +33,24 @@ function fail(message) {
   process.exit(1);
 }
 
-if (!existsSync(`${DIST}/manifest.json`)) fail('no build yet; run `pnpm build`');
-const id = buildId();
+if (!existsSync(`${DIST}/manifest.json`)) fail('no build yet; run `pnpm build:client`');
+const id = `${buildId()}-client`; // build.mjs --client stamps this
 if (!readFileSync(`${DIST}/background.js`, 'utf8').includes(JSON.stringify(id))) {
-  fail(`${DIST}/ isn't from the sources as they are now (expected build ${id}); run \`pnpm build\``);
+  fail(`${DIST}/ isn't from the sources as they are now (expected build ${id}); run \`pnpm build:client\``);
 }
 let project = readFileSync(PROJECT, 'utf8');
 const problems = [];
 
 // Every top-level file and folder of the build is in the project, and the project names nothing else.
 const built = readdirSync(DIST).filter((name) => !name.startsWith('.')).sort();
-const listed = [...project.matchAll(/"path": "\.\.\/\.\.\/\.\.\/dist-safari\/([^"/]+)"/g)].map((m) => m[1]).sort();
+const listed = [...project.matchAll(new RegExp(`"path": "\\.\\./\\.\\./\\.\\./${DIST}/([^"/]+)"`, 'g'))].map((m) => m[1]).sort();
 const missing = built.filter((name) => !listed.includes(name));
 const extra = listed.filter((name) => !built.includes(name));
 if (missing.length) {
   problems.push(
-    `the project doesn't pack ${missing.join(', ')}. Add each to the "Resources" group of "bid Pointer Extension" ` +
+    `the project doesn't pack ${missing.join(', ')}. Add each to the "Resources" group of "bid Pointer Review Extension" ` +
       `in ${PROJECT}, as the lines beside it are, or in Xcode: drag it from ${DIST}/ into Resources, untick ` +
-      `"Copy items if needed", tick only the bid Pointer Extension target.`,
+      `"Copy items if needed", tick only the bid Pointer Review Extension target.`,
   );
 }
 if (extra.length) problems.push(`the project packs ${extra.join(', ')}, which the build no longer makes: remove them from ${PROJECT}`);
@@ -77,5 +79,5 @@ if (checkOnly) {
 
 const now = readFileSync(PROJECT, 'utf8');
 const shown = (key) => [...new Set([...now.matchAll(new RegExp(`"${key}": "([^"]+)"`, 'g'))].map((m) => m[1]))].join(', ');
-console.log(`bid Pointer for Safari: Version ${shown('MARKETING_VERSION')}, Build ${shown('CURRENT_PROJECT_VERSION')}, packs ${built.length} files and folders from ${DIST}/`);
+console.log(`bid Pointer Review for Safari: Version ${shown('MARKETING_VERSION')}, Build ${shown('CURRENT_PROJECT_VERSION')}, packs ${built.length} files and folders from ${DIST}/`);
 if (!checkOnly && !build) console.log('  Every upload to App Store Connect needs a higher Build: add --build=<n>, or set it in Xcode.');
