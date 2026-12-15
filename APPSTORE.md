@@ -3,7 +3,8 @@
 > Last updated: 2026-12-15
 >
 > Everything App Store Connect asks for, ready to paste, page by page. The steps around it are in
-> [docs/client-review.md](docs/client-review.md#mac-app-store). Not submitted yet.
+> [docs/client-review.md](docs/client-review.md#mac-app-store). The bundle IDs are registered and the app is
+> created (2026-12-15); not submitted yet.
 
 bid Pointer Review, the build for clients ([docs/client-review.md](docs/client-review.md)), is the
 Pointer on the Mac App Store; the regular Pointer isn't. Safari only installs extensions that come
@@ -12,6 +13,10 @@ turn the extension on in Safari's settings. The Xcode project is
 [safari/bid Pointer Review/](safari/bid%20Pointer%20Review/).
 
 ## New app (Apps → + → New App)
+
+Done on 2026-12-15 with the values below. The app's Apple ID is `6847588201`, so its App Store address will
+be `https://apps.apple.com/app/id6847588201`.
+
 
 - **Platforms:** macOS
 - **Name:** bid Pointer Review. Shown on the App Store, at most 30 characters, and unique on the store: App Store Connect says so when the name is taken.
@@ -31,7 +36,7 @@ turn the extension on in Safari's settings. The Xcode project is
 ## Pricing and Availability
 
 - **Price:** Free.
-- **Availability:** all countries and regions.
+- **Availability:** all countries and regions except China mainland. There, App Store Connect requires an AI-generated content (AIGC) services declaration and a security assessment, which the Z.ai rewriting would need; bid's clients aren't there.
 - **Distribution:** Public until Apple approves the unlisted request below, then Unlisted App. Clients get the link from bid with their setup code; without a code the extension does nothing, so it shouldn't turn up in search. Like its Chrome Web Store item.
 
 ## App Privacy
@@ -51,6 +56,8 @@ Tick these data types. For **every one** of them the answers are the same: used 
 Leave everything else unticked: no contact info, location, financial, health, contacts list, emails, search history, identifiers, purchases, usage data, diagnostics or sensitive info. The ClickUp token and Z.ai key in the setup code are bid's, not the user's.
 
 ## Version page (macOS App → the version number)
+
+**Version number:** App Store Connect starts the app at version 1.0. Change it to `1.0.0` before the first build is uploaded, so it matches the build's version (from `manifest.json`).
 
 **Screenshots** (1 to 10, at 16:10: 1280×800, 1440×900, 2560×1600 or 2880×1800), in this order:
 

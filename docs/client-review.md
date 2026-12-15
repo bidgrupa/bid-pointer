@@ -166,6 +166,8 @@ A run like this signs with BID's team but doesn't register the bundle IDs with A
 
 ### 3. App record (once)
 
+Steps 1 and 2 were done on 2026-12-15 (the app's Apple ID is `6847588201`).
+
 1. **Register the bundle IDs.** The New App form only offers registered ones. At [Certificates, Identifiers & Profiles → Identifiers](https://developer.apple.com/account/resources/identifiers/list) → **+** → **App IDs** → **App**: description `bid Pointer Review`, **Explicit** bundle ID `agency.bid.pointer-review`, no capabilities → **Continue → Register**. Then the same for `agency.bid.pointer-review.Extension` (description `bid Pointer Review Extension`).
 2. App Store Connect → **Apps → + → New App**, with the platform, name, language, bundle ID and SKU from APPSTORE.md.
 3. Fill in **App Information**, **Pricing and Availability** and **App Privacy** from APPSTORE.md. App Privacy's answers show on the App Store once they're published, so check them against PRIVACY-REVIEW.md first.
