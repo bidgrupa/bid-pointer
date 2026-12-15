@@ -114,8 +114,8 @@ docs/public-release.md, "Mac App Store"). The regular Pointer isn't on the Mac A
 
 Unlike Chrome and Firefox, every version is built and uploaded by hand on a Mac; the client release
 workflow only checks that the Xcode project still packs every file of the build. Not tried end to end
-yet: the project builds and archives in Xcode 27.2, and a development build signs with BID's team, but
-it hasn't been tried in Safari from the app, or uploaded.
+yet: the project builds and archives in Xcode 27.2, and a development build signed with BID's team runs
+in Safari from the app, but nothing has been uploaded.
 
 ### 1. Prepare (once)
 

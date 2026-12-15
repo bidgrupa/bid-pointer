@@ -8,7 +8,7 @@
 // every client, into dist-client/, dist-client-firefox/ and dist-client-safari/. Nothing secret
 // goes in either: each client pastes an activation key.
 import * as esbuild from 'esbuild';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { relative, resolve } from 'node:path';
 import { CLIENT_DIRS, CLIENT_GECKO_ID, CLIENT_PRIVACY, clientManifest, clientStubs } from './scripts/client.mjs';
 import { privacyPage } from './scripts/privacy-page.mjs';
@@ -85,6 +85,20 @@ function safariManifest(chrome) {
     browser_specific_settings: { safari: { strict_min_version: '17.0' } },
   };
 }
+
+/**
+ * Safari reads an extension's background script as Windows-1252, not UTF-8: "›" comes out as "â€º", and
+ * the accent-stripping /[\u0300-\u036f]/ in projects.ts becomes a range that runs backwards, a syntax
+ * error that stops the whole background script. esbuild escapes what's outside ASCII in strings, but
+ * not in regular expressions or comments, so the Safari builds escape the rest: \uXXXX means the same
+ * in each of them, a surrogate pair included (as two escapes, in a /u expression too).
+ */
+const asciiOnly = (outdir) => {
+  for (const file of readdirSync(outdir).filter((f) => f.endsWith('.js'))) {
+    const js = readFileSync(`${outdir}/${file}`, 'utf8');
+    writeFileSync(`${outdir}/${file}`, js.replace(/[^\0-\x7f]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`));
+  }
+};
 
 const copyStatic = (outdir, manifest) => {
   writeFileSync(`${outdir}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
@@ -196,6 +210,7 @@ for (const t of targets) {
         ...(client ? [clientStubs] : []),
         cssAsText(t.cssTarget),
         { name: 'copy-static', setup: (b) => b.onEnd(() => copyStatic(t.outdir, t.manifest())) },
+        ...(t.browser === 'safari' ? [{ name: 'ascii-only', setup: (b) => b.onEnd(() => asciiOnly(t.outdir)) }] : []),
       ],
     }),
   );

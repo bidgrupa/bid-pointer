@@ -146,7 +146,7 @@ bid Pointer Review is a Safari extension made by BID grupa, a web agency, for it
 ### Known limitations
 - It does nothing without a setup code from bid, and works only on the website in the code.
 - Safari has no page for changing an extension's shortcut, so Option+Shift+P stays as it is.
-- Tested so far: the Xcode project builds and archives in Xcode 27.2, and a development build signs with BID's team, with both bundle IDs, the version, the category and the icon as listed here. Not yet tried in Safari from the app, or uploaded.
+- Tested so far: the Xcode project builds and archives in Xcode 27.2, and a development build signs with BID's team, with both bundle IDs, the version, the category and the icon as listed here. A development build runs in Safari from the app (2026-12-15). Not uploaded yet.
 
 ### Risks in review
 - **Guideline 4.4.2** asks Safari extensions not to claim access to more websites than they need. Pointer asks for all sites, because each client's site is only known from their code (the review notes say so, and Safari asks per site anyway). If Apple rejects it for this, the way out is to make site access optional and ask for the one site when the client connects. That's a change to the extension, not to this listing.
