@@ -6,8 +6,9 @@
 > [docs/client-review.md](docs/client-review.md#mac-app-store). The bundle IDs are registered, and the app is
 > created with its App Information, Pricing and Availability and App Privacy filled in as below (2026-12-15).
 > App Privacy is published, the version is 1.0.0, and build 1 is uploaded, tested in TestFlight's internal group
-> "bid team" and selected on the version page. The version page has its screenshots, texts, URLs, copyright and
-> manual release; its App Review Information is still to do. Not submitted yet.
+> "bid team" and selected on the version page. The version page has its screenshots, texts, URLs, copyright,
+> manual release and App Review Information, with the notes' setup code and ClickUp test login still to fill in
+> (`[SETUP CODE]`, `[CLICKUP LOGIN] / [CLICKUP PASSWORD]`). Not submitted yet.
 
 bid Pointer Review, the build for clients ([docs/client-review.md](docs/client-review.md)), is the
 Pointer on the Mac App Store; the regular Pointer isn't. Safari only installs extensions that come
@@ -112,22 +113,23 @@ feedback,website,review,bug,report,screenshot,annotate,markup,agency,client,stag
 ## App Review Information
 
 - **Sign-in required:** No. The extension needs a setup code, not an account; the notes give one.
-- **Contact:** first and last name, phone and email of whoever answers Apple's questions, as for webpify. Only the reviewers see them.
-- **Notes** (paste as plain text, with the setup code and the test account filled in):
+- **Contact:** first and last name, phone and email of whoever answers Apple's questions: the same as webpify's (copied from its version page on 2026-12-15). Only the reviewers see them, so they stay out of this repository.
+- **Setup code for the reviewers:** for bid.agency, sending to ClickUp list `901423422167` ("List", in the DEVELOPMENT space), with rewriting on. bid.agency rather than the demo site, by choice on 2026-12-15; a code for the demo site would be `pnpm client:key bidgrupa.github.io --list=<list>`. Whoever has it can post to that list, so it goes in App Store Connect only.
+- **Notes** (paste as plain text, with the setup code and the test account filled in; for 1.0.0 they're pasted with the placeholders `[SETUP CODE]` and `[CLICKUP LOGIN] / [CLICKUP PASSWORD]` for those, to be replaced in App Store Connect, never here):
 
 ```
-bid Pointer Review is a Safari extension; this app installs it. bid, a web agency, gives it to its clients to send feedback on the websites bid builds for them. It works only with a setup code from bid, which limits it to the client's website and sends the client's notes to their project in bid's ClickUp. The code below is for our demo site, and sends to a test project with nothing real in it.
+bid Pointer Review is a Safari extension; this app installs it. bid, a web agency, gives it to its clients to send feedback on the websites bid builds for them. It works only with a setup code from bid, which limits it to the client's website and sends the client's notes to their project in bid's ClickUp. The code below is for our own website, bid.agency, and sends to a test list in our ClickUp with nothing real in it.
 
 Setup code: ⬜ PTRK1.…
 
 1. Open the bid Pointer Review app and click "Quit and Open Safari Settings…". In Safari's Extensions settings, tick bid Pointer Review. Its settings page opens in Safari (if it doesn't, click Settings next to bid Pointer Review in Safari's Extensions settings).
-2. Paste the setup code and press Connect. The page lists what Pointer sends and where; connecting is the user's agreement to it. It then says "Connected to Hotel Pointer".
-3. In Safari, open the demo site https://bidgrupa.github.io/bid-pointer/ (a made-up hotel). Click the bid Pointer Review button in Safari's toolbar and allow it on this website when Safari asks. Pointer appears in the bottom-right corner.
-4. Click "Pointer", then click something on the page, e.g. the "Book a stay" button. Type a note and press Return. Pointer confirms that the task was sent.
+2. Paste the setup code and press Connect. The page lists what Pointer sends and where; connecting is the user's agreement to it. It then says "Connected to List", the test list's name.
+3. In Safari, open our website https://bid.agency/. Click the bid Pointer Review button in Safari's toolbar and allow it on this website when Safari asks. Pointer appears in the bottom-right corner.
+4. Click "Pointer", then click something on the page, e.g. a heading or a button. Type a note and press Return. Pointer confirms that the task was sent.
 5. Optional: "Record screen" under the note records the Safari window instead of taking a screenshot.
 6. Optional: in the settings, "Test rewrite" shows Z.ai turning a made-up sample note into a short title and a few points.
 
-To see the tasks your notes created, sign in at https://app.clickup.com with this test account (the extension itself doesn't need it): ⬜ login / ⬜ password. They're in the list "Hotel Pointer".
+To see the tasks your notes created, sign in at https://app.clickup.com with this test account (the extension itself doesn't need it): ⬜ login / ⬜ password. They're in the list "List", in the space "DEVELOPMENT".
 
 Website access: the extension asks for access to all websites because each client's website can be on any domain, and it's only known from the client's setup code. Safari still asks the user before the extension can use each site, and the user can limit it in Safari's settings. On any other site, only a small script runs: it compares the address with the one in the setup code and stops, and nothing leaves the Mac.
 
