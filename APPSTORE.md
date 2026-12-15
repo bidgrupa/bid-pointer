@@ -5,8 +5,9 @@
 > Everything App Store Connect asks for, ready to paste, page by page. The steps around it are in
 > [docs/client-review.md](docs/client-review.md#mac-app-store). The bundle IDs are registered, and the app is
 > created with its App Information, Pricing and Availability and App Privacy filled in as below (2026-12-15).
-> App Privacy is published, the version is 1.0.0, and build 1 is uploaded and in TestFlight's internal group "bid team".
-> Not submitted yet.
+> App Privacy is published, the version is 1.0.0, and build 1 is uploaded, tested in TestFlight's internal group
+> "bid team" and selected on the version page. The version page has its texts, URLs, copyright and manual release;
+> its screenshots and App Review Information are still to do. Not submitted yet.
 
 bid Pointer Review, the build for clients ([docs/client-review.md](docs/client-review.md)), is the
 Pointer on the Mac App Store; the regular Pointer isn't. Safari only installs extensions that come
@@ -65,9 +66,12 @@ Leave everything else unticked: no contact info, location, financial, health, co
 
 | Screenshot | Status | File |
 |---|---|---|
-| 1–5 | ⬜ To export | bid's Figma, bid - Lattice, page "graphic", section "Chrome Web Store: bid Pointer Review" (docs/client-review.md, "Chrome Web Store") |
+| 1. Click what's wrong. Say why. | ⬜ To upload | `store/safari/screenshot-1-note.png` |
+| 2. Straight to bid's task list | ⬜ To upload | `store/safari/screenshot-2-sent.png` |
+| 3. Set up with one code | ⬜ To upload | `store/safari/screenshot-3-setup-code.png` |
+| 4. Clear notes, without trying | ⬜ To upload | `store/safari/screenshot-4-rewrite.png` |
 
-They're the Review build's Chrome Web Store screenshots, of the real extension on the made-up hotel site. Export them at 1280×800 (or 2560×1600), the 16:10 sizes both stores take. Check them for Chrome's interface first: Apple reads a Chrome toolbar (its puzzle-piece extensions button) in a Mac app's screenshots as showing the wrong product. If one shows it, swap it for a plain or Safari-style toolbar in Figma.
+2560×1600, rendered by `pnpm screenshots:safari` (`store/safari/src/`) after `pnpm build:client`: the real client build, connected as a client's would be, on the made-up hotel's site, in a drawn Safari window. Chrome (or Chrome for Testing, with `CHROME` set to it) only takes the pictures. They show Safari's toolbar, not Chrome's: Apple reads another browser's interface in a Mac app's screenshots as the wrong product. Render them again after a change to what they show.
 
 **Promotional text** (can be changed without a new version; 125 characters, the limit is 170)
 
@@ -148,14 +152,14 @@ bid Pointer Review is a Safari extension made by BID grupa, a web agency, for it
 
 | Version | Build | Date | Changes | Status |
 |---|---|---|---|---|
-| 1.0.0 | 1 | 2026-12-15 | First Mac App Store version. | Uploaded; not submitted |
+| 1.0.0 | 1 | 2026-12-15 | First Mac App Store version. | Tested in TestFlight; not submitted |
 
 ## Review notes
 
 ### Known limitations
 - It does nothing without a setup code from bid, and works only on the website in the code.
 - Safari has no page for changing an extension's shortcut, so Option+Shift+P stays as it is.
-- Tested so far: the Xcode project builds and archives in Xcode 27.2, and a development build signs with BID's team, with both bundle IDs, the version, the category and the icon as listed here. A development build runs in Safari from the app (2026-12-15). Not uploaded yet.
+- Tested so far: the Xcode project builds and archives in Xcode 27.2, signed with BID's team, with both bundle IDs, the version, the category and the icon as listed here. Build 1 installed from TestFlight works in Safari (2026-12-15).
 
 ### Risks in review
 - **Guideline 4.4.2** asks Safari extensions not to claim access to more websites than they need. Pointer asks for all sites, because each client's site is only known from their code (the review notes say so, and Safari asks per site anyway). If Apple rejects it for this, the way out is to make site access optional and ask for the one site when the client connects. That's a change to the extension, not to this listing.

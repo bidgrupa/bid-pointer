@@ -33,6 +33,8 @@ pnpm release    # typecheck, unit tests, build, then release/: the Chrome zip (n
                 # .xpi, the Safari zip and the source zip (git archive of the last commit)
 pnpm screenshots  # after a build: the five store screenshots and the promo tile in store/chrome/,
                   # rendered from the real extension on a made-up hotel's site (store/chrome/src/)
+pnpm screenshots:safari  # after `pnpm build:client`: bid Pointer Review's four Mac App Store
+                         # screenshots in store/safari/, in a Safari window (store/safari/src/)
 pnpm safari --build=<n>  # on a Mac, before archiving bid Pointer Review's Mac app in Xcode: build it,
                          # check the Xcode project packs all of dist-client-safari/, set version and build
 ```

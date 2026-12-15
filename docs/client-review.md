@@ -201,6 +201,8 @@ All three were done on 2026-12-15 (the app's Apple ID is `6847588201`); App Priv
 
 ### 6. First submission (by hand)
 
+For 1.0.0, steps 1 (except the screenshots), 2 and 4 were done on 2026-12-15.
+
 1. App Store Connect → bid Pointer Review → the macOS version: screenshots, promotional text, description, keywords, URLs and copyright from APPSTORE.md.
 2. **Build:** select the build tested in TestFlight.
 3. **App Review Information:** the contact, and the notes from APPSTORE.md with the setup code and the ClickUp test account filled in. The notes say the app is meant for unlisted distribution.
